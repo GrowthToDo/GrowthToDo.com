@@ -5,7 +5,7 @@ pubDate: "May 19 2026"
 heroImage: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&h=630&fit=crop"
 ---
 
-**An eight-part series on building a personal operating system:**
+**A nine-part series on building a personal operating system:**
 
 1. **My New Operating System for Work** (this post)
 2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
@@ -15,6 +15,7 @@ heroImage: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&
 6. [My Operating System Now Closes the Day Without Me](/blog/my-operating-system-now-closes-the-day-without-me)
 7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
+9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
 

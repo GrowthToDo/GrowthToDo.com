@@ -12,9 +12,23 @@ const PART3 = { label: "The Real Test of a System", href: "/blog/the-real-test-o
 const PART4 = { label: "The System Is Not Its Tools", href: "/blog/the-system-is-not-its-tools" };
 const PART5 = { label: "An Audit of My Follow-Up Pipeline Found 55% Was Overdue", href: "/blog/an-audit-of-my-follow-up-pipeline-found-55-was-overdue" };
 const PART6 = { label: "My Operating System Now Closes the Day Without Me", href: "/blog/my-operating-system-now-closes-the-day-without-me" };
+const PART9 = { label: "One Screen for All My AI Agents", href: "/blog/one-screen-for-all-my-ai-agents" };
 
 // Newest first. A living log; dates are when the change went in.
 const changelog = [
+  {
+    date: "2026-12-05",
+    phase: "Many agents",
+    title: "One screen for every agent running in parallel",
+    items: [
+      "Built a page that shows the day's list next to every AI agent that is running: the ones that need me, the ones working, and the ones gone quiet.",
+      "Clicking a card brings that agent's window to the front. A new agent, or one started from a to-do, is one click.",
+      "Card titles follow what each agent is doing now, renamed by a small model as the work drifts.",
+      "Short replies and permission answers can be given from the card, also from my phone. Two agents editing the same file get a warning.",
+      "Closing an agent from the page runs the end-of-session routine first, so it logs its own work before it closes.",
+    ],
+    readMore: [PART9],
+  },
   {
     date: "2026-11-20",
     phase: "Away from the desk",
