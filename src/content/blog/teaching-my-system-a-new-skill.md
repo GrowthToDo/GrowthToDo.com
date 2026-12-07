@@ -40,7 +40,7 @@ A skill is something the AI knows how to do: make a map video, turn a slide deck
 
 Skills now have their own folder, next to context and routines. Each skill is a small folder of instructions and scripts. An index lists what each one does and which computer can run it.
 
-A skill is plain text, so any agent can read it, whichever company made the agent. Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, makes that case in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): work kept in files you own moves between tools without asking anyone.
+A skill is plain text, so any agent can read it, whichever company made the agent. Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, calls this [file over app](https://stephango.com/file-over-app) and makes the case in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): work kept in files you own moves between tools without asking anyone.
 
 The folder syncs like the rest of the system, every five minutes. My laptop and the computer at home both load every skill in it, so a skill I add on one shows up on the other within five minutes. The first two in: the map videos, and a deck-to-web converter I wrote in March.
 

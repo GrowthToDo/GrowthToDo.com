@@ -37,7 +37,7 @@ That is the [working operating system](/founder-os). Here is how it is built.
 
 The organizing layer lives in an [Obsidian](https://obsidian.md) vault. I subscribed to Obsidian Sync today (for the first time), so the vault now stays in sync across my Mac and phone instantly.
 
-Obsidian keeps everything as plain files on my own disk, which mattered more than I knew at the start. Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, later made the case in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): files you own can be read by any app or agent, with no login and no one's permission.
+Obsidian keeps everything as plain files on my own disk, which mattered more than I knew at the start. Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, calls this [file over app](https://stephango.com/file-over-app), and later made the case in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): files you own can be read by any app or agent, with no login and no one's permission.
 
 Inside the vault is a command center folder split into two layers:
 

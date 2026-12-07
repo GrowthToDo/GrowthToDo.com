@@ -42,7 +42,7 @@ Memory has two tiers, and the distinction matters more than any tool choice.
 
 My current pick for this layer is Obsidian, a vault of plain markdown on disk. But Obsidian is not the memory. It is a reader and editor I point at the memory. The memory is the text. If I woke up tomorrow and Obsidian had vanished, the files would still be there and any other markdown editor would open them. That is the test of whether a tool is really the layer or just your current window onto it: take the tool away and see if the layer survives. This one does.
 
-Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, calls this file over app. In December 2026 he made it an open letter, [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)). His test is close to mine: "If you can't open and move your work without asking a third party, it isn't interoperable."
+Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, calls this [file over app](https://stephango.com/file-over-app). In December 2026 he made it an open letter, [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)). His test is close to mine: "If you can't open and move your work without asking a third party, it isn't interoperable."
 
 ## The model
 

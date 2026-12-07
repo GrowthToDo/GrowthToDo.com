@@ -48,7 +48,7 @@ It is small. Next to Claude it is slower and makes more mistakes: about one cate
 
 Claude still does the thinking and the writing. The home model does the private, repetitive work.
 
-It only works because my notes are plain files. A model from a different company could read them on its first day, with no login and no API key. That is what Steph Ango ([kepano](https://x.com/kepano)) means by real interoperability in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): it needs no one's permission.
+It only works because my notes are plain files. A model from a different company could read them on its first day, with no login and no API key. This is what Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, calls [file over app](https://stephango.com/file-over-app), and what he means by real interoperability in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): it needs no one's permission.
 
 ## Where to start
 
