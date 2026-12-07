@@ -320,6 +320,102 @@ def scene10():
     return s
 
 
+def scene11():
+    """Skills (Part 11): a workshop tool wall, every tool on its own peg; a figure hangs a new one onto its empty painted outline."""
+    s = Svg(11)
+    floor, py = 560, 368
+    # back wall: faint planks that thin out towards the top
+    for x in range(170, 1140, 30):
+        top = 250 + s.r.uniform(0, 40)
+        s.poly([(x + s.r.uniform(-1, 1), top), (x + s.r.uniform(-1, 1), floor)], w=0.4, op=0.45)
+    # floor: engraved boards and stippled dust
+    s.poly([(60, floor), (1140, floor)], w=1.2)
+    for i in range(9):
+        y = floor + 7 + i * (4 + i * 1.5)
+        xs = sorted(s.r.uniform(40, 1160) for _ in range(10))
+        for a, b in zip(xs[::2], xs[1::2]):
+            s.poly([(a, y), (b, y)], w=0.5 + i * 0.03, op=0.8)
+    s.stipple(80, 1120, floor + 4, H, 650, bias=2.2)
+    # the rack: one long board with pegs
+    s.box(200, 356, 880, 18, d=8, front_gap=2.6)
+    def peg(px):
+        s.path(f"M{px},356 V{py}", w=2.2)
+        s.add(f'<circle cx="{px}" cy="{py}" r="2.6" fill="{INK2}"/>')
+
+    def shape(d, bbox, angle=90, gap=2.4, w=0.6, lw=1.1):
+        s.add(f'<path d="{d}" fill="{PAPER}"/>')
+        s.hatch(d, angle=angle, gap=gap, w=w, bbox=bbox)
+        s.path(d, w=lw)
+
+    def saw(px):
+        shape(f"M{px - 12},396 L{px + 12},396 L{px + 6},482 L{px - 4},482 Z", (px - 14, 394, px + 14, 484), gap=3.0, w=0.45)
+        s.poly([(px - 12 + i * 0.09 * 9.6 + (1.6 if i % 2 else 0), 398 + i * 9.6 * 0.88) for i in range(10)], w=0.8)
+        shape(f"M{px - 15},{py - 4} h30 v32 h-30 Z", (px - 16, py - 6, px + 16, 398), gap=2.0, w=0.7)
+        s.add(f'<ellipse cx="{px}" cy="{py + 12}" rx="7" ry="9" fill="{PAPER}" stroke="{INK}" stroke-width="1"/>')
+
+    def hammer(px, top=py, dx=0, dashed=False):
+        x = px + dx
+        if dashed:
+            s.path(f"M{x - 3},{top + 2} V{top + 72} M{x + 3},{top + 2} V{top + 72} M{x - 20},{top + 72} h40 v15 h-40 Z", w=1.0, extra='stroke-dasharray="3 4"')
+            return
+        shape(f"M{x - 3},{top - 2} h6 v74 h-6 Z", (x - 4, top - 3, x + 4, top + 73), gap=2.0, w=0.5)
+        shape(f"M{x - 20},{top + 72} h40 v15 h-40 Z", (x - 21, top + 71, x + 21, top + 88), gap=1.8, w=0.8)
+
+    def chisel(px, L):
+        shape(f"M{px - 5},{py - 3} h10 v34 h-10 Z", (px - 6, py - 4, px + 6, py + 32), gap=1.8, w=0.8)
+        s.path(f"M{px - 5},{py + 31} h10", w=2)
+        shape(f"M{px - 3},{py + 31} h6 v{L} l-3,5 l-3,-5 Z", (px - 4, py + 30, px + 4, py + 36 + L), gap=3.2, w=0.4)
+
+    def dividers(px):
+        s.path(f"M{px},{py + 4} L{px - 16},{py + 104} M{px},{py + 4} L{px + 16},{py + 104}", w=2.4)
+        s.path(f"M{px - 10},{py + 62} Q{px},{py + 56} {px + 10},{py + 62}", w=1.1)
+        s.add(f'<circle cx="{px}" cy="{py + 2}" r="6" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>')
+
+    def square(px):
+        shape(f"M{px - 7},{py - 3} h13 v104 h-13 Z", (px - 8, py - 4, px + 7, py + 102), gap=2.0, w=0.75)
+        shape(f"M{px + 6},{py + 87} h62 v14 h-62 Z", (px + 5, py + 86, px + 69, py + 102), angle=0, gap=4.5, w=0.4)
+        for i in range(1, 8):
+            s.path(f"M{px + 6 + i * 8},{py + 87} v4", w=0.7)
+
+    def brush(px):
+        shape(f"M{px - 3},{py - 2} h6 v52 h-6 Z", (px - 4, py - 3, px + 4, py + 51), gap=2.2, w=0.5)
+        shape(f"M{px - 8},{py + 50} h16 v14 h-16 Z", (px - 9, py + 49, px + 9, py + 65), gap=1.6, w=0.8)
+        bd = f"M{px - 8},{py + 64} h16 l2,34 h-20 Z"
+        s.add(f'<path d="{bd}" fill="{PAPER}"/>'); s.path(bd, w=1.0)
+        for i in range(9):
+            s.path(f"M{px - 7 + i * 1.8},{py + 66} L{px - 9 + i * 2.3},{py + 96}", w=0.5)
+
+    def mallet(px):
+        shape(f"M{px - 3},{py - 2} h6 v64 h-6 Z", (px - 4, py - 3, px + 4, py + 63), gap=2.2, w=0.5)
+        s.box(px - 22, py + 96, 44, 34, d=8, front_gap=3.4, side_gap=1.6)
+
+    def rope(px):
+        # a coil hung straight over the peg: many loose loops, each slightly off the last
+        for i in range(9):
+            rx, ry = 22 + s.r.uniform(-2, 2), 44 + s.r.uniform(-3, 3)
+            cx, rot = px + s.r.uniform(-4, 4), s.r.uniform(-7, 7)
+            s.add(f'<ellipse cx="{cx:.1f}" cy="{py + ry - 2:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" transform="rotate({rot:.1f} {px} {py})" fill="none" stroke="{INK}" stroke-width="{s.r.uniform(0.7, 1.3):.2f}"/>')
+        s.path(f"M{px + 4},{py + 80} q6,18 2,34 M{px - 3},{py + 82} q-4,14 -1,26", w=1.2)
+
+    tools = [(270, saw), (360, hammer), (425, lambda p: chisel(p, 46)), (450, lambda p: chisel(p, 58)), (475, lambda p: chisel(p, 38)),
+             (550, dividers), (620, square), (735, brush), (810, mallet), (900, rope), (1040, None)]
+    for px, fn in tools:
+        peg(px)
+        if fn:
+            fn(px)
+    # the empty slot: a painted outline waiting for its tool
+    hammer(1040, dashed=True)
+    # the workbench under the rack
+    s.box(230, 512, 480, 10, d=10, front_gap=0)
+    for lx in (246, 682):
+        shape(f"M{lx},512 h14 v{floor - 512} h-14 Z", (lx - 1, 511, lx + 15, floor), gap=2.0, w=0.8)
+    s.box(392, 502, 70, 26, d=10, front_gap=3.2)
+    # the figure, reaching up to hang a new tool on the last peg
+    s.figure(1000, floor, 4.6, "arm")
+    hammer(1046, top=384, dx=0)
+    return s
+
+
 def scene1():
     """My New Operating System for Work: loose pages blowing across a field, gathered into one cabinet with six drawers."""
     s = Svg(1)
@@ -863,7 +959,7 @@ def scene9():
     return s
 
 
-SCENES = {1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10}
+SCENES = {1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10, 11: scene11}
 
 
 def main(a):

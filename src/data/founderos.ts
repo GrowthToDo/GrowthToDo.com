@@ -14,9 +14,25 @@ export const PART5 = { label: "An Audit of My Follow-Up Pipeline Found 55% Was O
 export const PART6 = { label: "My Operating System Now Closes the Day Without Me", href: "/blog/my-operating-system-now-closes-the-day-without-me" };
 export const PART9 = { label: "One Screen for All My AI Agents", href: "/blog/one-screen-for-all-my-ai-agents" };
 export const PART10 = { label: "My System No Longer Runs on Claude Alone", href: "/blog/my-system-no-longer-runs-on-claude-alone" };
+export const PART11 = { label: "Teaching My System a New Skill", href: "/blog/teaching-my-system-a-new-skill" };
 
 // Newest first. A living log; dates are when the change went in.
 export const changelog: Entry[] = [
+  {
+    date: "2026-12-08",
+    summary: "What the AI knows how to do now has its own folder, and both computers load every skill in it.",
+    milestone: "tools",
+    phase: "Skills",
+    title: "Skills get their own shelf",
+    items: [
+      "Added skills as a part of the system, next to context and routines. A routine is a job that runs on a schedule; a skill is know-how the AI picks up whenever a task needs it.",
+      "Each skill is a small folder of instructions and scripts, with an index of what it does and which computer can run it.",
+      "The folder syncs every five minutes, and the laptop and the computer at home both load every skill in it.",
+      "The first two: making short map videos from a voiceover, and turning a slide deck into a web page.",
+      "The phone bots still run only the commands I approved. A skill reaches them only when it is wrapped in one.",
+    ],
+    readMore: [PART11],
+  },
   {
     date: "2026-12-08",
     summary: "A small free model on the spare computer reads statements and notes privately. It suggests; it never touches the numbers.",
@@ -318,4 +334,5 @@ export const SERIES = [
   { n: 8, date: "2026-11-23", label: "Neat Books and a Real Financial Plan, Without Learning Accounting", href: "/blog/neat-books-and-a-real-financial-plan-without-learning-accounting" },
   { n: 9, date: "2026-12-05", ...PART9 },
   { n: 10, date: "2026-12-08", ...PART10 },
+  { n: 11, date: "2026-12-08", ...PART11 },
 ];

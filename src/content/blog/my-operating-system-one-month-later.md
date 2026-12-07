@@ -5,7 +5,7 @@ pubDate: "Jun 22 2026"
 heroImage: "/images/blog/founderos-02-hero.jpg"
 ---
 
-**A ten-part series on building a personal operating system:**
+**An eleven-part series on building a personal operating system:**
 
 1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
 2. **My Operating System, One Month Later** (this post)
@@ -17,6 +17,7 @@ heroImage: "/images/blog/founderos-02-hero.jpg"
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
 9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
 10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
+11. [Teaching My System a New Skill](/blog/teaching-my-system-a-new-skill)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
 

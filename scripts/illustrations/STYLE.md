@@ -62,5 +62,7 @@ Numbered as the batch script expects: save Gemini's images as 1.png ... 10.png (
    SCENE: Inside a railway signal box, a signalman stands at a long row of levers watching a board of small lamps, while several trains run on parallel tracks outside the tall windows.
 10. My System No Longer Runs on Claude Alone (a big AI far away, a small one at home):
    SCENE: A small figure sits at a plain wooden table inside a cottage by the light of an oil lamp, with a tiny clockwork helper on the table sorting papers into neat stacks; through the open window behind them, far away on the horizon, a great lighthouse sends its beam across the sky.
+11. Teaching My System a New Skill (know-how gets its own shelf, drawn in code as scene11):
+   SCENE: A workshop wall with a long rack of hand tools, each hanging on its own peg; a small figure reaches up to hang a new hammer onto an empty peg where its outline is painted.
 
 Then: `python3 scripts/illustrations/apply_heroes.py <folder>` converts all of them and sets each post's heroImage.
