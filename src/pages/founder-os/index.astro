@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Plate from "../../components/founderos/Plate.astro";
 
 const title = "FounderOS";
 const description =
@@ -7,6 +8,25 @@ const description =
 
 const F = "'Plus Jakarta Sans', ui-sans-serif, sans-serif";
 const S = "'Spectral', ui-serif, serif";
+
+// Engraved diagram style (8 Dec 2026): teal ink on the page's cream, like an etching.
+const INK = "#0f766e";   // teal-700, the line ink
+const INK2 = "#134e4a";  // teal-900, names and strong text
+const INK3 = "#115e59";  // teal-800, notes
+const PAPER = "#faf8f4"; // the page cream (cogniswitch base-100)
+function rng(seed: number) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+// sand-like stipple, denser towards the bottom edge
+function stipple(seed: number, n: number, x0: number, x1: number, y0: number, y1: number) {
+  const r = rng(seed);
+  return Array.from({ length: n }, () => ({ x: +(x0 + (x1 - x0) * r()).toFixed(1), y: +(y0 + (y1 - y0) * Math.sqrt(r())).toFixed(1), r: +(0.45 + r() * 0.65).toFixed(2) }));
+}
+const dotsA = stipple(11, 320, 18, 882, 560, 597);
+const dotsB = stipple(23, 260, 18, 882, 842, 858);
+// rays around the agents' circle, alternating long and short, like an engraved sun
+const rays = Array.from({ length: 64 }, (_, i) => {
+  const a = (i * Math.PI * 2) / 64, r1 = 75, r2 = i % 2 ? 83 : 90;
+  return { x1: +(450 + r1 * Math.cos(a)).toFixed(1), y1: +(300 + r1 * Math.sin(a)).toFixed(1), x2: +(450 + r2 * Math.cos(a)).toFixed(1), y2: +(300 + r2 * Math.sin(a)).toFixed(1), w: i % 2 ? 0.8 : 1.1 };
+});
 
 const stats = [
   { value: "6", label: "life areas, one structure" },
@@ -139,25 +159,34 @@ const fixed = [
         </div>
       </div>
 
-      <!-- shared SVG defs: icons, gradients, shadow, arrowheads -->
+      <!-- shared SVG defs for the engraved diagrams (8 Dec 2026): hatching, ink wobble, paper grain, arrowheads, engraved icons -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-          <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f3d38" flood-opacity="0.10"/></filter>
-          <filter id="shSoft" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="9" flood-color="#0d9488" flood-opacity="0.18"/></filter>
-          <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
-          <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44403c"/><stop offset="1" stop-color="#292524"/></linearGradient>
-          <linearGradient id="gAccent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fdfa"/><stop offset="1" stop-color="#d9f7f1"/></linearGradient>
-          <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5eead4" stop-opacity="0.18"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
-          <marker id="aT" markerWidth="11" markerHeight="11" refX="7.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 L2.4,4 Z" fill="#0d9488"/></marker>
-          <marker id="aM" markerWidth="11" markerHeight="11" refX="7.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 L2.4,4 Z" fill="#a8a29e"/></marker>
-          <symbol id="icDoc" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-5-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-          <symbol id="icMic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM6 11a6 6 0 0 0 12 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-          <symbol id="icSpark" viewBox="0 0 24 24"><path d="M12 2.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z" fill="currentColor"/></symbol>
-          <symbol id="icCheck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-          <symbol id="icBell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 5 3 9H3c0-4 3-2 3-9M10.5 21a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-          <symbol id="icLayers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-          <symbol id="icPhone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.2h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-          <symbol id="icClock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <pattern id="eH" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="3.2" stroke={INK} stroke-width="0.75"/></pattern>
+          <pattern id="eL" width="6" height="2.7" patternUnits="userSpaceOnUse"><line x1="0" y1="1.35" x2="6" y2="1.35" stroke={INK} stroke-width="0.8"/></pattern>
+          <pattern id="eLd" width="6" height="1.9" patternUnits="userSpaceOnUse"><line x1="0" y1="0.95" x2="6" y2="0.95" stroke={INK} stroke-width="1"/></pattern>
+          <pattern id="eX" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3.4M0 0H3.4" stroke={INK2} stroke-width="0.9"/></pattern>
+          <filter id="eInk" filterUnits="userSpaceOnUse" x="-20" y="-20" width="940" height="900"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="ePaper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0.32 0 0 0 -0.13"/></filter>
+          <marker id="eA" markerWidth="12" markerHeight="12" refX="9.5" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L10,5 L0,9.2 L2.8,5 Z" fill={INK}/></marker>
+
+          <!-- engraved icons, 32-unit grid: ink outline, cream or hatched fills -->
+          <symbol id="eiBook" viewBox="0 0 32 32"><path d="M8 4.5h15.5a2.5 2.5 0 0 1 2.5 2.5v20.5H11a3 3 0 0 1-3-3z" fill="url(#eH)" stroke={INK} stroke-width="1.2"/><path d="M11 4.5v23M8 24.5a3 3 0 0 0 3 3" fill="none" stroke={INK} stroke-width="1.2"/><rect x="14" y="9" width="9" height="5.5" fill={PAPER} stroke={INK} stroke-width="0.9"/><path d="M15.5 11.75h6" stroke={INK} stroke-width="0.7"/></symbol>
+          <symbol id="eiPeople" viewBox="0 0 32 32"><circle cx="21" cy="10.5" r="4.6" fill="url(#eH)" stroke={INK} stroke-width="1.1"/><path d="M13 27c0-5 3.6-8.6 8-8.6s8 3.6 8 8.6z" fill="url(#eH)" stroke={INK} stroke-width="1.1"/><circle cx="12" cy="12.5" r="5" fill={PAPER} stroke={INK} stroke-width="1.2"/><path d="M3 28.5c0-5.6 4-9.2 9-9.2s9 3.6 9 9.2z" fill={PAPER} stroke={INK} stroke-width="1.2"/></symbol>
+          <symbol id="eiIndex" viewBox="0 0 32 32"><path d="M10 13V6.5h13V13" fill={PAPER} stroke={INK} stroke-width="1"/><path d="M8 13V9h16v4" fill={PAPER} stroke={INK} stroke-width="1"/><rect x="5" y="13" width="22" height="14" fill="url(#eL)" stroke={INK} stroke-width="1.2"/><rect x="12.5" y="17.5" width="7" height="3.5" rx="1" fill={PAPER} stroke={INK} stroke-width="1"/></symbol>
+          <symbol id="eiMic" viewBox="0 0 32 32"><rect x="11" y="2.5" width="10" height="16" rx="5" fill="url(#eL)" stroke={INK} stroke-width="1.2"/><path d="M6.5 12.5a9.5 9.5 0 0 0 19 0M16 22v5M10.5 28.5h11" fill="none" stroke={INK} stroke-width="1.3" stroke-linecap="round"/></symbol>
+          <symbol id="eiPhone" viewBox="0 0 32 32"><rect x="9" y="2.5" width="14" height="27" rx="2.6" fill={PAPER} stroke={INK} stroke-width="1.3"/><rect x="11.4" y="6" width="9.2" height="17" fill="url(#eH)" stroke={INK} stroke-width="0.6"/><circle cx="16" cy="26" r="1.2" fill={INK}/></symbol>
+          <symbol id="eiClock" viewBox="0 0 32 32"><rect x="14" y="2" width="4" height="3.5" rx="0.8" fill={PAPER} stroke={INK} stroke-width="1"/><path fill-rule="evenodd" d="M16 6.5a11.5 11.5 0 1 1 0 23a11.5 11.5 0 1 1 0-23zM16 9.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z" fill="url(#eH)" stroke={INK} stroke-width="1.1"/><circle cx="16" cy="18" r="8.5" fill={PAPER} stroke={INK} stroke-width="0.6"/><path d="M16 10.8v1.6M16 23.6v1.6M8.8 18h1.6M21.6 18h1.6" stroke={INK} stroke-width="1"/><path d="M16 18v-5.2M16 18l3.6 2.2" stroke={INK2} stroke-width="1.4" stroke-linecap="round"/></symbol>
+          <symbol id="eiCheck" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill={PAPER} stroke={INK} stroke-width="1.2"/><circle cx="16" cy="16" r="9.5" fill="url(#eH)"/><path d="M10.5 16.5l3.8 3.8L22 12" fill="none" stroke={PAPER} stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 16.5l3.8 3.8L22 12" fill="none" stroke={INK2} stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="eiBell" viewBox="0 0 32 32"><path d="M16 3.5v3" stroke={INK} stroke-width="1.3"/><path d="M8 22.5c2-2.2 2.2-5 2.2-9.3a5.8 5.8 0 0 1 11.6 0c0 4.3.2 7.1 2.2 9.3z" fill="url(#eH)" stroke={INK} stroke-width="1.2"/><path d="M5.5 22.5h21" stroke={INK} stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="25.6" r="2.1" fill={PAPER} stroke={INK} stroke-width="1.1"/></symbol>
+          <symbol id="eiList" viewBox="0 0 32 32"><path d="M7 3.5h13.5l4.5 4.5v20.5H7z" fill={PAPER} stroke={INK} stroke-width="1.2"/><path d="M20.5 3.5V8H25" fill="url(#eH)" stroke={INK} stroke-width="1"/><rect x="10" y="11" width="3.4" height="3.4" fill={PAPER} stroke={INK} stroke-width="0.9"/><path d="M10.5 12.6l1.2 1.2 2.4-3" fill="none" stroke={INK2} stroke-width="1.1"/><rect x="10" y="16.5" width="3.4" height="3.4" fill={PAPER} stroke={INK} stroke-width="0.9"/><rect x="10" y="22" width="3.4" height="3.4" fill={PAPER} stroke={INK} stroke-width="0.9"/><path d="M15.5 12.7h6.5M15.5 18.2h6.5M15.5 23.7h4.5" stroke={INK} stroke-width="0.9"/></symbol>
+          <symbol id="eiChat" viewBox="0 0 32 32"><path d="M12 4.5h15.5v11H24v4l-4-4h-8z" fill="url(#eH)" stroke={INK} stroke-width="1.1"/><path d="M3.5 11h16v12H11l-4.5 4.5V23h-3z" fill={PAPER} stroke={INK} stroke-width="1.2" stroke-linejoin="round"/><circle cx="7.8" cy="17" r="1.1" fill={INK}/><circle cx="11.5" cy="17" r="1.1" fill={INK}/><circle cx="15.2" cy="17" r="1.1" fill={INK}/></symbol>
+          <symbol id="eiQuill" viewBox="0 0 32 32"><path d="M4 8.5h14v20H4z" fill={PAPER} stroke={INK} stroke-width="1.1"/><path d="M6.5 13h9M6.5 16.5h9M6.5 20h6" stroke={INK} stroke-width="0.8"/><path d="M28 2.5C19 4.5 14 11.5 12.2 22l2 1.1C18 15 22.6 8.6 28 2.5z" fill="url(#eL)" stroke={INK} stroke-width="1.1"/><path d="M13.2 22.5l-2.4 5.5M28 2.5L14.5 21" fill="none" stroke={INK} stroke-width="0.9"/></symbol>
+          <symbol id="eiLedger" viewBox="0 0 32 32"><path d="M3.5 25.5c5-.6 9 0 12.5 2.2c3.5-2.2 7.5-2.8 12.5-2.2v2c-5-.4-9 .3-12.5 2.3c-3.5-2-7.5-2.7-12.5-2.3z" fill="url(#eH)"/><path d="M16 8c-3.2-2.2-7.5-2.7-12.5-2.2v19.7c5-.6 9 0 12.5 2.2z" fill={PAPER} stroke={INK} stroke-width="1.15"/><path d="M16 8c3.2-2.2 7.5-2.7 12.5-2.2v19.7c-5-.6-9 0-12.5 2.2z" fill={PAPER} stroke={INK} stroke-width="1.15"/><path d="M6 11h7.5M6 14.5h7.5M6 18h7.5M6 21.5h5" stroke={INK} stroke-width="0.7"/><path d="M19.5 15.5l2.6 2.7 4.4-5.6" fill="none" stroke={INK2} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="eiSun" viewBox="0 0 32 32"><path d="M16 4v4M7 8l2.6 2.8M25 8l-2.6 2.8M3 15.5l3.6 1M29 15.5l-3.6 1" stroke={INK} stroke-width="1.2" stroke-linecap="round"/><path d="M8 22.5a8 8 0 0 1 16 0z" fill="url(#eL)" stroke={INK} stroke-width="1.2"/><path d="M2.5 22.5h27M6 25.6h20M10 28.6h12" stroke={INK} stroke-width="1" stroke-linecap="round"/></symbol>
+          <symbol id="eiMoon" viewBox="0 0 32 32"><path d="M19 4.5a11.5 11.5 0 1 0 8.5 16.8A9.5 9.5 0 0 1 19 4.5z" fill="url(#eL)" stroke={INK} stroke-width="1.2"/><path d="M24 6.5v4M22 8.5h4M27.5 13v2.6M26.2 14.3h2.6" stroke={INK} stroke-width="1" stroke-linecap="round"/></symbol>
+          <symbol id="eiSpark" viewBox="0 0 32 32"><path d="M16 2l3.3 10.7L30 16l-10.7 3.3L16 30l-3.3-10.7L2 16l10.7-3.3z" fill={PAPER} stroke={INK} stroke-width="1.1" stroke-linejoin="round"/><path d="M16 2l3.3 10.7L16 16zM30 16l-10.7 3.3L16 16zM16 30l-3.3-10.7L16 16zM2 16l10.7-3.3L16 16z" fill="url(#eH)"/></symbol>
+          <symbol id="eiTray" viewBox="0 0 32 32"><path d="M10 10V4.5h12V10" fill={PAPER} stroke={INK} stroke-width="1"/><path d="M12.5 7h7" stroke={INK} stroke-width="0.7"/><path d="M3.5 19l4.5-9.5h16l4.5 9.5v8.5h-25z" fill={PAPER} stroke={INK} stroke-width="1.2" stroke-linejoin="round"/><path d="M3.5 19h7.2l2 3.2h6.6l2-3.2h7.2v8.5h-25z" fill="url(#eL)" stroke={INK} stroke-width="1.1" stroke-linejoin="round"/></symbol>
         </defs>
       </svg>
 
@@ -170,62 +199,98 @@ const fixed = [
           The other holds what is happening now. The agent reads from both and writes back to both. It also works on a clock, so some things happen while I am away.
         </p>
 
-        <div class="rounded-2xl border border-base-content/10 bg-base-100 p-2 md:p-4 overflow-x-auto">
-          <svg viewBox="0 0 900 600" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="0" width="900" height="600" rx="16" fill="#fbfdfd"/>
-            <ellipse cx="450" cy="300" rx="280" ry="220" fill="url(#glow)"/>
+        <div class="diagram-wide rounded-2xl border border-base-content/10 bg-base-100 p-2 md:p-4 overflow-x-auto">
+          <svg viewBox="0 0 900 600" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: the AI agents sit between long-term memory and working memory, driven by voice at the desk or chat on the phone, and also on a clock.">
+            <rect x="0" y="0" width="900" height="600" rx="16" fill={PAPER}/>
+            <g fill={INK} opacity="0.55">{dotsA.map((d) => <circle cx={d.x} cy={d.y} r={d.r} />)}</g>
 
-            <rect x="248" y="36" width="404" height="110" rx="16" fill="#f7f7f6" stroke="#ececea" stroke-width="1.5" filter="url(#sh)"/>
-            <text x="270" y="62" font-family={F} font-size="11" font-weight="700" letter-spacing="1.2" fill="#78716c">LONG-TERM MEMORY &#183; WHAT IS TRUE</text>
-            <rect x="268" y="72" width="116" height="56" rx="10" fill="#fff" stroke="#ececea"/><use href="#icDoc" x="278" y="84" width="13" height="13" style="color:#0d9488"/><text x="326" y="100" text-anchor="middle" font-family={F} font-size="11" font-weight="600" fill="#292524">Projects</text><text x="326" y="116" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">4 sections each</text>
-            <rect x="392" y="72" width="116" height="56" rx="10" fill="#fff" stroke="#ececea"/><use href="#icLayers" x="402" y="84" width="13" height="13" style="color:#0d9488"/><text x="450" y="100" text-anchor="middle" font-family={F} font-size="11" font-weight="600" fill="#292524">People</text><text x="450" y="116" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">+ relationship graph</text>
-            <rect x="516" y="72" width="116" height="56" rx="10" fill="#fff" stroke="#ececea"/><use href="#icDoc" x="526" y="84" width="13" height="13" style="color:#0d9488"/><text x="574" y="100" text-anchor="middle" font-family={F} font-size="11" font-weight="600" fill="#292524">Index</text><text x="574" y="116" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">quick scan</text>
+            <!-- long-term memory -->
+            <Plate x={226} y={30} w={448} h={116} r={8} panel />
+            <text x="248" y="56" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.6" fill={INK}>LONG-TERM MEMORY &#183; WHAT IS TRUE</text>
+            <Plate x={244} y={68} w={130} h={64} />
+            <use href="#eiBook" x="254" y="82" width="26" height="26"/>
+            <text x="327" y="97" text-anchor="middle" font-family={S} font-size="13.5" fill={INK2}>Projects</text>
+            <text x="327" y="113" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>4 sections each</text>
+            <Plate x={385} y={68} w={130} h={64} />
+            <use href="#eiPeople" x="393" y="82" width="26" height="26"/>
+            <text x="468" y="97" text-anchor="middle" font-family={S} font-size="13.5" fill={INK2}>People</text>
+            <text x="468" y="113" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>+ relationship graph</text>
+            <Plate x={526} y={68} w={130} h={64} />
+            <use href="#eiIndex" x="536" y="82" width="26" height="26"/>
+            <text x="609" y="97" text-anchor="middle" font-family={S} font-size="13.5" fill={INK2}>Index</text>
+            <text x="609" y="113" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>quick scan</text>
 
-            <line x1="450" y1="146" x2="450" y2="236" stroke="#0d9488" stroke-width="1.8" marker-start="url(#aT)" marker-end="url(#aT)"/>
-            <rect x="462" y="178" width="170" height="22" rx="11" fill="#fff" stroke="#e7e5e4"/><text x="547" y="193" text-anchor="middle" font-family={F} font-size="10" fill="#0f766e">reads truth, writes facts</text>
+            <line x1="450" y1="150" x2="450" y2="226" stroke={INK} stroke-width="1.4" marker-start="url(#eA)" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <rect x="460" y="179" width="138" height="18" fill={PAPER}/>
+            <text x="464" y="192" font-family={S} font-style="italic" font-size="12" fill={INK}>reads truth, writes facts</text>
 
-            <rect x="64" y="266" width="150" height="66" rx="14" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icMic" x="80" y="291" width="17" height="17" style="color:#0d9488"/>
-            <text x="108" y="297" font-family={S} font-size="15" fill="#292524">At my desk</text>
-            <text x="108" y="315" font-family={F} font-size="10.5" fill="#78716c">by voice</text>
-            <path d="M214,299 C 290,299 330,300 384,300" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <text x="300" y="290" text-anchor="middle" font-family={F} font-size="10" fill="#78716c">you ask</text>
+            <!-- inputs -->
+            <Plate x={56} y={262} w={164} h={70} r={8} />
+            <use href="#eiMic" x="70" y="281" width="30" height="30"/>
+            <text x="108" y="294" font-family={S} font-size="16" fill={INK2}>At my desk</text>
+            <text x="108" y="313" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>by voice</text>
+            <path d="M222,299 C 290,299 330,300 368,300" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <text x="296" y="290" text-anchor="middle" font-family={S} font-style="italic" font-size="12" fill={INK}>you ask</text>
 
-            <rect x="64" y="352" width="150" height="66" rx="14" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icPhone" x="80" y="377" width="17" height="17" style="color:#0d9488"/>
-            <text x="108" y="383" font-family={S} font-size="15" fill="#292524">On my phone</text>
-            <text x="108" y="401" font-family={F} font-size="10.5" fill="#78716c">by chat</text>
-            <path d="M214,385 C 300,385 360,362 405,339" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <text x="300" y="400" text-anchor="middle" font-family={F} font-size="10" fill="#78716c">or you message</text>
+            <Plate x={56} y={350} w={164} h={70} r={8} />
+            <use href="#eiPhone" x="70" y="369" width="30" height="30"/>
+            <text x="108" y="382" font-family={S} font-size="16" fill={INK2}>On my phone</text>
+            <text x="108" y="401" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>by chat</text>
+            <path d="M222,385 C 300,385 350,365 393,340" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <text x="298" y="403" text-anchor="middle" font-family={S} font-style="italic" font-size="12" fill={INK}>or you message</text>
 
-            <circle cx="450" cy="300" r="72" fill="none" stroke="#5eead4" stroke-width="7" opacity="0.35"/>
-            <circle cx="450" cy="300" r="58" fill="url(#gTeal)" filter="url(#shSoft)"/>
-            <use href="#icSpark" x="438" y="262" width="24" height="24" style="color:#fff"/>
-            <text x="450" y="306" text-anchor="middle" font-family={S} font-size="16" fill="#fff">The AI agents</text>
-            <text x="450" y="324" text-anchor="middle" font-family={F} font-size="9.5" fill="#d4f6f0">reads &#183; reasons &#183; writes</text>
+            <!-- the agents: an engraved sun -->
+            <g stroke={INK} stroke-linecap="round" filter="url(#eInk)">{rays.map((r) => <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke-width={r.w} />)}</g>
+            <circle cx="450" cy="300" r="70" fill="none" stroke={INK} stroke-width="0.6"/>
+            <clipPath id="hubClip"><circle cx="450" cy="300" r="64"/></clipPath>
+            <circle cx="450" cy="300" r="64" fill="url(#eLd)"/>
+            <g clip-path="url(#hubClip)"><circle cx="436" cy="286" r="64" fill={PAPER}/><circle cx="436" cy="286" r="64" fill="url(#eL)"/></g>
+            <circle cx="450" cy="300" r="64" fill="none" stroke={INK} stroke-width="1.5" filter="url(#eInk)"/>
+            <use href="#eiSpark" x="436" y="246" width="28" height="28"/>
+            <ellipse cx="450" cy="312" rx="56" ry="24" fill={PAPER} stroke={INK} stroke-width="1"/>
+            <ellipse cx="450" cy="312" rx="52" ry="20.5" fill="none" stroke={INK} stroke-width="0.45"/>
+            <text x="450" y="311" text-anchor="middle" font-family={S} font-size="16.5" fill={INK2}>The AI agents</text>
+            <text x="450" y="325" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>reads &#183; reasons &#183; writes</text>
 
-            <path d="M508,300 C 590,300 630,300 676,300" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <text x="596" y="290" text-anchor="middle" font-family={F} font-size="10" fill="#78716c">you get</text>
-            <rect x="534" y="318" width="132" height="36" rx="18" fill="#fff" stroke="#99f6e4" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icClock" x="544" y="328" width="15" height="15" style="color:#0d9488"/>
-            <text x="565" y="332" font-family={F} font-size="10" font-weight="700" fill="#0f766e">also on a clock</text>
-            <text x="565" y="346" font-family={F} font-size="9.5" fill="#78716c">7 AM &#183; 11:55 PM</text>
-            <rect x="678" y="252" width="166" height="96" rx="14" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <text x="696" y="274" font-family={F} font-size="11" font-weight="700" fill="#292524">You get</text>
-            <use href="#icCheck" x="694" y="284" width="12" height="12" style="color:#0d9488"/><text x="712" y="294" font-family={S} font-size="11.5" fill="#57534e">Today's short list</text>
-            <use href="#icCheck" x="694" y="302" width="12" height="12" style="color:#0d9488"/><text x="712" y="312" font-family={S} font-size="11.5" fill="#57534e">Drafts to send</text>
-            <use href="#icCheck" x="694" y="320" width="12" height="12" style="color:#0d9488"/><text x="712" y="330" font-family={S} font-size="11.5" fill="#57534e">Nudges before slips</text>
+            <!-- output -->
+            <path d="M524,300 C 590,300 630,300 668,300" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <text x="596" y="290" text-anchor="middle" font-family={S} font-style="italic" font-size="12" fill={INK}>you get</text>
+            <Plate x={530} y={318} w={136} h={40} r={20} />
+            <use href="#eiClock" x="538" y="324" width="26" height="26"/>
+            <text x="570" y="335" font-family={S} font-size="11.5" font-weight="600" fill={INK2}>also on a clock</text>
+            <text x="570" y="349" font-family={S} font-style="italic" font-size="10" fill={INK3}>7 AM &#183; 11:55 PM</text>
+            <Plate x={672} y={244} w={180} h={110} r={8} />
+            <use href="#eiTray" x="686" y="254" width="24" height="24"/>
+            <text x="716" y="271" font-family={S} font-size="14" fill={INK2}>You get</text>
+            <use href="#eiCheck" x="688" y="284" width="14" height="14"/><text x="708" y="295" font-family={S} font-size="12" fill={INK2}>Today's short list</text>
+            <use href="#eiCheck" x="688" y="304" width="14" height="14"/><text x="708" y="315" font-family={S} font-size="12" fill={INK2}>Drafts to send</text>
+            <use href="#eiCheck" x="688" y="324" width="14" height="14"/><text x="708" y="335" font-family={S} font-size="12" fill={INK2}>Nudges before slips</text>
 
-            <line x1="450" y1="358" x2="450" y2="428" stroke="#0d9488" stroke-width="1.8" marker-start="url(#aT)" marker-end="url(#aT)"/>
-            <rect x="462" y="382" width="150" height="22" rx="11" fill="#fff" stroke="#e7e5e4"/><text x="537" y="397" text-anchor="middle" font-family={F} font-size="10" fill="#0f766e">drives &amp; records</text>
+            <line x1="450" y1="374" x2="450" y2="424" stroke={INK} stroke-width="1.4" marker-start="url(#eA)" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <rect x="460" y="390" width="104" height="18" fill={PAPER}/>
+            <text x="464" y="403" font-family={S} font-style="italic" font-size="12" fill={INK}>drives &amp; records</text>
 
-            <rect x="168" y="430" width="564" height="138" rx="16" fill="#f7f7f6" stroke="#ececea" stroke-width="1.5" filter="url(#sh)"/>
-            <text x="190" y="456" font-family={F} font-size="11" font-weight="700" letter-spacing="1.2" fill="#78716c">WORKING MEMORY &#183; WHAT IS HAPPENING NOW</text>
-            <rect x="188" y="468" width="122" height="46" rx="10" fill="#fff" stroke="#ececea"/><use href="#icDoc" x="198" y="480" width="12" height="12" style="color:#0d9488"/><text x="249" y="489" text-anchor="middle" font-family={F} font-size="10.5" font-weight="600" fill="#292524">ToDos</text><text x="249" y="503" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">your work</text>
-            <rect x="318" y="468" width="122" height="46" rx="10" fill="#fff" stroke="#ececea"/><use href="#icDoc" x="328" y="480" width="12" height="12" style="color:#0d9488"/><text x="379" y="489" text-anchor="middle" font-family={F} font-size="10.5" font-weight="600" fill="#292524">Conversations</text><text x="379" y="503" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">people + nudges</text>
-            <rect x="448" y="468" width="122" height="46" rx="10" fill="#fff" stroke="#ececea"/><use href="#icDoc" x="458" y="480" width="12" height="12" style="color:#0d9488"/><text x="509" y="489" text-anchor="middle" font-family={F} font-size="10.5" font-weight="600" fill="#292524">Working Doc</text><text x="509" y="503" text-anchor="middle" font-family={F} font-size="8.5" fill="#a8a29e">drafts</text>
-            <rect x="578" y="468" width="136" height="46" rx="10" fill="url(#gAccent)" stroke="#5eead4"/><use href="#icCheck" x="588" y="480" width="12" height="12" style="color:#0f766e"/><text x="648" y="489" text-anchor="middle" font-family={F} font-size="10.5" font-weight="600" fill="#0f766e">Done Tracker</text><text x="648" y="503" text-anchor="middle" font-family={F} font-size="8.5" fill="#5eada3">dated log</text>
-            <text x="190" y="544" font-family={F} font-size="9.5" fill="#a8a29e">finished items flow into the Done Tracker &#8594; distilled each night into the Daily Summary</text>
+            <!-- working memory -->
+            <Plate x={160} y={428} w={580} h={128} r={8} panel />
+            <text x="182" y="454" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.6" fill={INK}>WORKING MEMORY &#183; WHAT IS HAPPENING NOW</text>
+            <Plate x={178} y={466} w={128} h={56} />
+            <use href="#eiList" x="186" y="478" width="24" height="24"/>
+            <text x="258" y="489" text-anchor="middle" font-family={S} font-size="12.5" fill={INK2}>ToDos</text>
+            <text x="258" y="504" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>your work</text>
+            <Plate x={316} y={466} w={128} h={56} />
+            <use href="#eiChat" x="324" y="478" width="24" height="24"/>
+            <text x="398" y="489" text-anchor="middle" font-family={S} font-size="12.5" fill={INK2}>Conversations</text>
+            <text x="398" y="504" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>people + nudges</text>
+            <Plate x={454} y={466} w={128} h={56} />
+            <use href="#eiQuill" x="462" y="478" width="24" height="24"/>
+            <text x="536" y="489" text-anchor="middle" font-family={S} font-size="12.5" fill={INK2}>Working Doc</text>
+            <text x="536" y="504" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>drafts</text>
+            <Plate x={592} y={466} w={130} h={56} strong />
+            <use href="#eiLedger" x="600" y="478" width="24" height="24"/>
+            <text x="674" y="489" text-anchor="middle" font-family={S} font-size="12.5" font-weight="600" fill={INK2}>Done Tracker</text>
+            <text x="674" y="504" text-anchor="middle" font-family={S} font-style="italic" font-size="9.5" fill={INK3}>dated log</text>
+            <text x="182" y="542" font-family={S} font-style="italic" font-size="11" fill={INK3}>finished items flow into the Done Tracker &#8594; distilled each night into the Daily Summary</text>
+            <rect x="0" y="0" width="900" height="600" rx="16" filter="url(#ePaper)" pointer-events="none"/>
           </svg>
         </div>
         <p class="font-sans text-sm text-base-content/45 mt-3">Plain files, not an app. The clean layer stays readable; the messy layer absorbs the day.</p>
@@ -241,103 +306,112 @@ const fixed = [
           own.
         </p>
 
-        <div class="rounded-2xl border border-base-content/10 bg-base-100 p-2 md:p-4 overflow-x-auto">
-          <svg viewBox="0 0 900 840" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="0" width="900" height="840" rx="16" fill="#fbfdfd"/>
-            <ellipse cx="450" cy="110" rx="460" ry="170" fill="url(#glow)"/>
+        <div class="diagram-wide rounded-2xl border border-base-content/10 bg-base-100 p-2 md:p-4 overflow-x-auto">
+          <svg viewBox="0 0 900 860" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lifecycle: the day opens on today's list; you speak or type; work goes to ToDos and people to Conversations; both are worked in the Working Doc; done items land in the Done Tracker; overnight they become the Daily Summary, which loops back to the next day's list.">
+            <rect x="0" y="0" width="900" height="860" rx="16" fill={PAPER}/>
+            <g fill={INK} opacity="0.5">{dotsB.map((d) => <circle cx={d.x} cy={d.y} r={d.r} />)}</g>
+            <!-- the loop back to tomorrow's list, drawn first so the cards sit on top of it -->
+            <path d="M584,732 C 872,732 872,128 554,128" fill="none" stroke={INK} stroke-width="1.4" stroke-dasharray="1.5 5" stroke-linecap="round" marker-end="url(#eA)"/>
 
-            <rect x="70" y="26" width="760" height="46" rx="13" fill="url(#gTeal)" filter="url(#sh)"/>
-            <use href="#icSpark" x="94" y="40" width="18" height="18" style="color:#fff"/>
-            <text x="464" y="55" text-anchor="middle" font-family={F} font-size="13" font-weight="600" fill="#fff">SESSION START &#183; opens on my handwritten list for today</text>
+            <!-- session start: a band of engraved lines, like morning light -->
+            <rect x="70" y="24" width="760" height="50" rx="6" fill="url(#eL)" stroke={INK} stroke-width="1.3" filter="url(#eInk)"/>
+            <rect x="150" y="34" width="600" height="30" rx="4" fill={PAPER} stroke={INK} stroke-width="0.9"/>
+            <rect x="153.5" y="37.5" width="593" height="23" rx="2" fill="none" stroke={INK} stroke-width="0.4"/>
+            <circle cx="112" cy="49" r="20" fill={PAPER} stroke={INK} stroke-width="1"/>
+            <use href="#eiSun" x="96" y="33" width="32" height="32"/>
+            <text x="450" y="54" text-anchor="middle" font-family={F} font-size="12" font-weight="700" letter-spacing="1.2" fill={INK2}>SESSION START &#183; <tspan font-family={S} font-style="italic" font-weight="400" letter-spacing="0" font-size="13.5">opens on my handwritten list for today</tspan></text>
 
-            <line x1="450" y1="72" x2="450" y2="96" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <rect x="356" y="98" width="188" height="58" rx="16" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icMic" x="384" y="116" width="18" height="18" style="color:#0d9488"/>
-            <text x="470" y="124" text-anchor="middle" font-family={S} font-size="15.5" fill="#292524">You speak or type</text>
-            <text x="470" y="142" text-anchor="middle" font-family={F} font-size="11" fill="#78716c">desk or phone</text>
+            <line x1="450" y1="74" x2="450" y2="96" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <Plate x={346} y={98} w={208} h={60} r={8} />
+            <use href="#eiMic" x="360" y="112" width="30" height="30"/>
+            <text x="474" y="124" text-anchor="middle" font-family={S} font-size="16" fill={INK2}>You speak or type</text>
+            <text x="474" y="142" text-anchor="middle" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>desk or phone</text>
 
-            <text x="84" y="210" font-family={F} font-size="11" font-weight="700" letter-spacing="1.5" fill="#a8a29e">WORK</text>
-            <text x="596" y="210" font-family={F} font-size="11" font-weight="700" letter-spacing="1.5" fill="#5eada3">PEOPLE</text>
+            <text x="84" y="208" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.8" fill={INK}>WORK</text>
+            <text x="596" y="208" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.8" fill={INK}>PEOPLE</text>
+            <Plate x={68} y={216} w={258} h={190} r={10} panel />
+            <Plate x={574} y={216} w={258} h={210} r={10} panel />
 
-            <rect x="68" y="218" width="258" height="186" rx="18" fill="#faf9f8" stroke="#f0eeec" stroke-width="1.5"/>
-            <rect x="574" y="218" width="258" height="206" rx="18" fill="#f3fdfb" stroke="#dcf5f0" stroke-width="1.5"/>
+            <path d="M450,158 C 320,184 197,182 197,226" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <path d="M450,158 C 590,184 703,182 703,226" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
 
-            <path d="M450,156 C 320,184 197,182 197,228" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <path d="M450,156 C 590,184 703,182 703,228" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
+            <Plate x={84} y={228} w={226} h={160} r={7} />
+            <use href="#eiList" x="98" y="242" width="24" height="24"/>
+            <text x="128" y="259" font-family={S} font-size="14" font-weight="600" fill={INK2}>ToDos.md</text>
+            <text x="294" y="259" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>your own work</text>
+            <line x1="100" y1="272" x2="294" y2="272" stroke={INK} stroke-width="0.6"/>
+            <text x="104" y="297" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="297" font-family={S} font-size="13.5" fill={INK2}>Priority</text>
+            <text x="104" y="321" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="321" font-family={S} font-size="13.5" fill={INK2}>Up Next</text>
+            <text x="104" y="345" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="345" font-family={S} font-size="13.5" fill={INK2}>Backlog</text>
+            <text x="100" y="372" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>no people ever live here</text>
 
-            <rect x="84" y="230" width="226" height="156" rx="14" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icDoc" x="102" y="248" width="15" height="15" style="color:#0d9488"/>
-            <text x="124" y="261" font-family={F} font-size="12.5" font-weight="700" fill="#292524">ToDos.md</text>
-            <text x="292" y="261" text-anchor="end" font-family={F} font-size="9.5" fill="#a8a29e">your own work</text>
-            <line x1="102" y1="272" x2="292" y2="272" stroke="#f0eeec" stroke-width="1.5"/>
-            <circle cx="106" cy="294" r="3" fill="#14b8a6"/><text x="118" y="298" font-family={S} font-size="13" fill="#57534e">Priority</text>
-            <circle cx="106" cy="318" r="3" fill="#14b8a6"/><text x="118" y="322" font-family={S} font-size="13" fill="#57534e">Up Next</text>
-            <circle cx="106" cy="342" r="3" fill="#14b8a6"/><text x="118" y="346" font-family={S} font-size="13" fill="#57534e">Backlog</text>
-            <text x="102" y="370" font-family={F} font-size="9.5" fill="#a8a29e">no people ever live here</text>
+            <Plate x={590} y={228} w={226} h={182} r={7} />
+            <use href="#eiChat" x="604" y="242" width="24" height="24"/>
+            <text x="634" y="259" font-family={S} font-size="14" font-weight="600" fill={INK2}>Conversations.md</text>
+            <line x1="606" y1="272" x2="800" y2="272" stroke={INK} stroke-width="0.6"/>
+            <text x="608" y="296" font-family={S} font-size="13.5" fill={INK2}>Now</text><text x="798" y="296" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>reaching out</text>
+            <text x="608" y="320" font-family={S} font-size="13.5" fill={INK2}>To Reply</text>
+            <use href="#eiBell" x="742" y="306" width="18" height="18"/><text x="798" y="320" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK}>nudge</text>
+            <text x="608" y="344" font-family={S} font-size="13.5" fill={INK2}>In Flight</text>
+            <use href="#eiBell" x="742" y="330" width="18" height="18"/><text x="798" y="344" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK}>nudge</text>
+            <text x="608" y="368" font-family={S} font-size="13.5" fill={INK2}>Queue</text><text x="798" y="368" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>not contacted</text>
+            <text x="606" y="392" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>a passed date jumps to the top</text>
 
-            <rect x="590" y="230" width="226" height="178" rx="14" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icDoc" x="608" y="248" width="15" height="15" style="color:#0d9488"/>
-            <text x="630" y="261" font-family={F} font-size="12.5" font-weight="700" fill="#292524">Conversations.md</text>
-            <line x1="608" y1="272" x2="798" y2="272" stroke="#f0eeec" stroke-width="1.5"/>
-            <text x="608" y="296" font-family={S} font-size="13" fill="#57534e">Now</text><text x="798" y="296" text-anchor="end" font-family={F} font-size="9.5" fill="#a8a29e">reaching out</text>
-            <text x="608" y="320" font-family={S} font-size="13" fill="#57534e">To Reply</text>
-            <rect x="726" y="309" width="72" height="16" rx="5" fill="#f0fdfa" stroke="#99f6e4"/><use href="#icBell" x="731" y="312" width="10" height="10" style="color:#0f766e"/><text x="788" y="320" text-anchor="end" font-family={F} font-size="9" fill="#0f766e">nudge</text>
-            <text x="608" y="344" font-family={S} font-size="13" fill="#57534e">In Flight</text>
-            <rect x="726" y="333" width="72" height="16" rx="5" fill="#f0fdfa" stroke="#99f6e4"/><use href="#icBell" x="731" y="336" width="10" height="10" style="color:#0f766e"/><text x="788" y="344" text-anchor="end" font-family={F} font-size="9" fill="#0f766e">nudge</text>
-            <text x="608" y="368" font-family={S} font-size="13" fill="#57534e">Queue</text><text x="798" y="368" text-anchor="end" font-family={F} font-size="9.5" fill="#a8a29e">not contacted</text>
-            <text x="608" y="390" font-family={F} font-size="9.5" fill="#a8a29e">a passed date jumps to the top</text>
+            <path d="M197,392 C 197,432 320,452 404,456" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <path d="M703,414 C 703,442 600,452 496,456" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
 
-            <path d="M197,386 C 197,430 320,452 408,454" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <path d="M703,408 C 703,440 600,452 492,454" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
+            <Plate x={316} y={458} w={268} h={60} r={8} />
+            <use href="#eiQuill" x="330" y="471" width="30" height="30"/>
+            <text x="462" y="483" text-anchor="middle" font-family={S} font-size="14" font-weight="600" fill={INK2}>Working Doc.md</text>
+            <text x="462" y="501" text-anchor="middle" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>where the work actually happens</text>
 
-            <rect x="322" y="456" width="256" height="58" rx="16" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icDoc" x="346" y="476" width="15" height="15" style="color:#0d9488"/>
-            <text x="458" y="481" text-anchor="middle" font-family={F} font-size="12.5" font-weight="700" fill="#292524">Working Doc.md</text>
-            <text x="450" y="499" text-anchor="middle" font-family={F} font-size="10.5" fill="#78716c">where the work actually happens</text>
+            <line x1="450" y1="518" x2="450" y2="560" stroke={INK} stroke-width="1.4" marker-end="url(#eA)" filter="url(#eInk)"/>
+            <text x="462" y="543" font-family={S} font-style="italic" font-size="12" fill={INK}>when done, it lands in</text>
 
-            <line x1="450" y1="514" x2="450" y2="556" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <text x="462" y="538" font-family={F} font-size="10" fill="#0f766e">when done, it lands in</text>
+            <Plate x={298} y={562} w={304} h={104} r={8} strong />
+            <use href="#eiLedger" x="314" y="574" width="28" height="28"/>
+            <text x="348" y="594" font-family={S} font-size="14.5" font-weight="600" fill={INK2}>Done Tracker.md</text>
+            <text x="586" y="594" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>dated &#183; write-only</text>
+            <line x1="314" y1="606" x2="586" y2="606" stroke={INK} stroke-width="0.6"/>
+            <use href="#eiCheck" x="316" y="614" width="18" height="18"/><text x="342" y="628" font-family={S} font-size="13" fill={INK2}>Shipped the OS series</text>
+            <use href="#eiCheck" x="316" y="638" width="18" height="18"/><text x="342" y="652" font-family={S} font-size="13" fill={INK2}>Replied to her questions</text>
 
-            <rect x="298" y="558" width="304" height="100" rx="16" fill="url(#gAccent)" stroke="#5eead4" stroke-width="2" filter="url(#sh)"/>
-            <use href="#icDoc" x="318" y="578" width="16" height="16" style="color:#0f766e"/>
-            <text x="340" y="591" font-family={F} font-size="12.5" font-weight="700" fill="#0f766e">Done Tracker.md</text>
-            <text x="584" y="591" text-anchor="end" font-family={F} font-size="9.5" fill="#5eada3">dated &#183; write-only</text>
-            <line x1="318" y1="601" x2="584" y2="601" stroke="#bfeee7" stroke-width="1.5"/>
-            <circle cx="328" cy="620" r="8.5" fill="#0d9488"/><use href="#icCheck" x="322" y="614" width="12" height="12" style="color:#fff"/>
-            <text x="346" y="624" font-family={S} font-size="12.5" fill="#57534e">Shipped the OS series</text>
-            <circle cx="328" cy="644" r="8.5" fill="#0d9488"/><use href="#icCheck" x="322" y="638" width="12" height="12" style="color:#fff"/>
-            <text x="346" y="648" font-family={S} font-size="12.5" fill="#57534e">Replied to her questions</text>
+            <line x1="450" y1="666" x2="450" y2="700" stroke={INK} stroke-width="1.2" stroke-dasharray="1 0" marker-end="url(#eA)" opacity="0.75" filter="url(#eInk)"/>
+            <text x="462" y="687" font-family={S} font-style="italic" font-size="12" fill={INK3}>that night, distilled into</text>
 
-            <line x1="450" y1="658" x2="450" y2="692" stroke="#a8a29e" stroke-width="1.6" marker-end="url(#aM)"/>
-            <text x="462" y="678" font-family={F} font-size="10" fill="#78716c">that night, distilled into</text>
+            <Plate x={316} y={702} w={268} h={60} r={8} />
+            <use href="#eiBook" x="330" y="716" width="30" height="30"/>
+            <text x="462" y="727" text-anchor="middle" font-family={S} font-size="14" font-weight="600" fill={INK2}>Daily Summary.md</text>
+            <text x="462" y="745" text-anchor="middle" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>one paragraph per project</text>
 
-            <rect x="322" y="694" width="256" height="58" rx="16" fill="#fff" stroke="#eceae8" stroke-width="1.5" filter="url(#sh)"/>
-            <use href="#icDoc" x="346" y="714" width="15" height="15" style="color:#0d9488"/>
-            <text x="458" y="719" text-anchor="middle" font-family={F} font-size="12.5" font-weight="700" fill="#292524">Daily Summary.md</text>
-            <text x="450" y="737" text-anchor="middle" font-family={F} font-size="10.5" fill="#78716c">one paragraph per project</text>
+            <!-- the loop back to tomorrow's list -->
+            <rect x="652" y="117" width="124" height="22" fill={PAPER}/>
+            <text x="714" y="132" text-anchor="middle" font-family={S} font-style="italic" font-size="13" fill={INK}>loops to the list</text>
 
-            <path d="M578,722 C 872,722 872,127 546,127" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#aT)"/>
-            <rect x="648" y="116" width="132" height="24" rx="12" fill="#fff" stroke="#99f6e4" filter="url(#sh)"/>
-            <text x="714" y="132" text-anchor="middle" font-family={F} font-size="10.5" font-weight="600" fill="#0d9488">loops to the list</text>
+            <!-- while I'm away -->
+            <Plate x={64} y={552} w={218} h={194} r={10} dashed />
+            <text x="82" y="576" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.6" fill={INK}>WHILE I'M AWAY</text>
+            <use href="#eiClock" x="80" y="584" width="22" height="22"/>
+            <text x="108" y="600" font-family={S} font-size="13.5" font-weight="600" fill={INK2}>7 AM</text>
+            <text x="82" y="620" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>my list reaches my phone</text>
+            <use href="#eiMoon" x="80" y="634" width="22" height="22"/>
+            <text x="108" y="650" font-family={S} font-size="13.5" font-weight="600" fill={INK2}>11:55 PM</text>
+            <text x="82" y="670" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>the day closes itself:</text>
+            <text x="82" y="688" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>ticked items logged,</text>
+            <text x="82" y="706" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>summary written,</text>
+            <text x="82" y="724" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>reflection added</text>
+            <path d="M282,654 L296,654" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)"/>
+            <path d="M282,728 L314,728" fill="none" stroke={INK} stroke-width="1.4" marker-end="url(#eA)"/>
 
-            <rect x="70" y="548" width="212" height="190" rx="16" fill="#f3fdfb" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="5 5"/>
-            <text x="88" y="572" font-family={F} font-size="11" font-weight="700" letter-spacing="1.2" fill="#5eada3">WHILE I'M AWAY</text>
-            <use href="#icClock" x="88" y="584" width="14" height="14" style="color:#0d9488"/>
-            <text x="108" y="596" font-family={F} font-size="12" font-weight="700" fill="#0f766e">7 AM</text>
-            <text x="88" y="614" font-family={S} font-size="12.5" fill="#57534e">my list reaches my phone</text>
-            <use href="#icClock" x="88" y="636" width="14" height="14" style="color:#0d9488"/>
-            <text x="108" y="648" font-family={F} font-size="12" font-weight="700" fill="#0f766e">11:55 PM</text>
-            <text x="88" y="666" font-family={S} font-size="12.5" fill="#57534e">the day closes itself:</text>
-            <text x="88" y="684" font-family={S} font-size="12.5" fill="#57534e">ticked items logged,</text>
-            <text x="88" y="702" font-family={S} font-size="12.5" fill="#57534e">summary written,</text>
-            <text x="88" y="720" font-family={S} font-size="12.5" fill="#57534e">reflection added</text>
-            <path d="M282,650 L296,650" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-            <path d="M282,723 L320,723" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#aT)"/>
-
-            <line x1="450" y1="752" x2="450" y2="778" stroke="#a8a29e" stroke-width="1.6" marker-end="url(#aM)"/>
-            <rect x="70" y="780" width="760" height="46" rx="13" fill="url(#gDark)" filter="url(#sh)"/>
-            <use href="#icLayers" x="94" y="794" width="18" height="18" style="color:#5eead4"/>
-            <text x="466" y="809" text-anchor="middle" font-family={F} font-size="13" font-weight="600" fill="#fff">DAY END &#183; ticked items logged, summary written, all overnight</text>
+            <!-- day end: cross-hatched like night -->
+            <line x1="450" y1="762" x2="450" y2="788" stroke={INK} stroke-width="1.2" marker-end="url(#eA)" opacity="0.75" filter="url(#eInk)"/>
+            <rect x="70" y="790" width="760" height="50" rx="6" fill="url(#eX)" stroke={INK2} stroke-width="1.3" filter="url(#eInk)"/>
+            <rect x="150" y="800" width="600" height="30" rx="4" fill={PAPER} stroke={INK} stroke-width="0.9"/>
+            <rect x="153.5" y="803.5" width="593" height="23" rx="2" fill="none" stroke={INK} stroke-width="0.4"/>
+            <circle cx="112" cy="815" r="20" fill={PAPER} stroke={INK} stroke-width="1"/>
+            <use href="#eiMoon" x="96" y="799" width="32" height="32"/>
+            <text x="450" y="820" text-anchor="middle" font-family={F} font-size="12" font-weight="700" letter-spacing="1.2" fill={INK2}>DAY END &#183; <tspan font-family={S} font-style="italic" font-weight="400" letter-spacing="0" font-size="13.5">ticked items logged, summary written, all overnight</tspan></text>
+            <rect x="0" y="0" width="900" height="860" rx="16" filter="url(#ePaper)" pointer-events="none"/>
           </svg>
         </div>
         <p class="font-sans text-sm text-base-content/45 mt-3">Born in ToDos or Conversations, worked in the Working Doc, wraps into the Done Tracker, distilled into the Daily Summary, loops back to the next day's list.</p>
@@ -366,7 +440,10 @@ const fixed = [
     <section class="mb-16">
       <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-3">While I'm away</h2>
       <p class="font-serif text-lg leading-relaxed text-base-content/75 mb-5 max-w-2xl">
-        It now lives on a spare computer at home that never switches off.
+        It now lives on a spare computer at home that never switches off. Since December that computer also runs a second,
+        smaller AI of its own next to Claude, for private and repetitive work: it suggests labels for new shops on my statements,
+        which I accept, and it searches my notes by meaning. My statements and notes never leave the house.
+        <a href="/blog/my-system-no-longer-runs-on-claude-alone" class="text-teal-600 hover:underline">Why I added a second AI</a>.
       </p>
       <div class="grid md:grid-cols-3 gap-4">
         {away.map((a) => (
@@ -397,7 +474,7 @@ const fixed = [
 
     <!-- Series -->
     <section class="mb-12">
-      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-5">Read the story: a nine-part series</h2>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-5">Read the story: a ten-part series</h2>
       <div class="flex flex-col gap-3">
         {[
           { href: "/blog/my-new-operating-system-for-work", title: "1. My New Operating System for Work" },
@@ -409,6 +486,7 @@ const fixed = [
           { href: "/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free", title: "7. How to Run Your Own AI Assistant on WhatsApp for Free" },
           { href: "/blog/neat-books-and-a-real-financial-plan-without-learning-accounting", title: "8. Neat Books and a Real Financial Plan, Without Learning Accounting" },
           { href: "/blog/one-screen-for-all-my-ai-agents", title: "9. One Screen for All My AI Agents" },
+          { href: "/blog/my-system-no-longer-runs-on-claude-alone", title: "10. My System No Longer Runs on Claude Alone" },
         ].map((post) => (
           <a href={post.href}
              class="flex items-center justify-between border border-base-content/10 rounded-2xl p-5 hover:border-teal-500/40 hover:bg-teal-50/40 transition-all duration-200">
@@ -419,7 +497,12 @@ const fixed = [
       </div>
     </section>
 
-    <div class="grid md:grid-cols-1 gap-4 mb-12">
+    <div class="grid md:grid-cols-2 gap-4 mb-12">
+      <a href="/founder-os/timeline"
+         class="block border border-base-content/10 rounded-2xl p-5 hover:border-teal-500/40 hover:bg-teal-50/40 transition-all duration-200">
+        <p class="font-sans text-xs font-semibold uppercase tracking-widest text-teal-600 mb-1">See it unfold</p>
+        <p class="font-serif text-lg text-base-content">The timeline, from day one <span class="text-base-content/40">&rarr;</span></p>
+      </a>
       <a href="/founder-os/changelog"
          class="block border border-base-content/10 rounded-2xl p-5 hover:border-teal-500/40 hover:bg-teal-50/40 transition-all duration-200">
         <p class="font-sans text-xs font-semibold uppercase tracking-widest text-teal-600 mb-1">Follow the evolution</p>
@@ -441,3 +524,15 @@ const fixed = [
 
 </BaseLayout>
 </div>
+
+<style>
+  /* The two engraved diagrams break out of the 768px text column (8 Dec 2026). Centred with margins, not transforms,
+     so nothing overflows the page. Phones keep the column width and scroll inside the frame. */
+  .diagram-wide { width: 100%; }
+  @media (min-width: 900px) {
+    .diagram-wide { --w: max(100%, min(1180px, calc(100vw - 4rem))); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }
+  }
+  @media (min-width: 1024px) {
+    .diagram-wide { --w: max(100%, min(1180px, calc(100vw - 18rem - 4rem))); }
+  }
+</style>

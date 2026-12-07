@@ -2,10 +2,10 @@
 title: "My New Operating System for Work"
 description: "I already knew what mattered in my life. The problem was everything was fragmented. Here's how I pulled it all into one place and made it talk to each other."
 pubDate: "May 19 2026"
-heroImage: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&h=630&fit=crop"
+heroImage: "/images/blog/founderos-01-hero.jpg"
 ---
 
-**A nine-part series on building a personal operating system:**
+**A ten-part series on building a personal operating system:**
 
 1. **My New Operating System for Work** (this post)
 2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
@@ -16,6 +16,7 @@ heroImage: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&
 7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
 9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
+10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
 

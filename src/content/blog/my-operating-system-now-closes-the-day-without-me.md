@@ -2,11 +2,11 @@
 title: "My Operating System Now Closes the Day Without Me"
 description: "My system used to work only when I opened it. This week it moved onto a computer that stays on, reached my phone, and started closing the day by itself."
 pubDate: "Nov 20 2026"
-heroImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop"
+heroImage: "/images/blog/founderos-06-hero.jpg"
 hidden: true
 ---
 
-**A nine-part series on building a personal operating system:**
+**A ten-part series on building a personal operating system:**
 
 1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
 2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
@@ -17,6 +17,7 @@ hidden: true
 7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
 9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
+10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
 

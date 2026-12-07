@@ -2,10 +2,10 @@
 title: "My Operating System, One Month Later"
 description: "I shipped V1 of my operating system a month ago and said I would write more as it evolved. A month of daily use showed me the one thing V1 got wrong, and a handful of things it was missing."
 pubDate: "Jun 22 2026"
-heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
+heroImage: "/images/blog/founderos-02-hero.jpg"
 ---
 
-**A nine-part series on building a personal operating system:**
+**A ten-part series on building a personal operating system:**
 
 1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
 2. **My Operating System, One Month Later** (this post)
@@ -16,6 +16,7 @@ heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&
 7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
 9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
+10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
 

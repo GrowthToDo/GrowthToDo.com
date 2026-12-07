@@ -2,11 +2,11 @@
 title: "How to Run Your Own AI Assistant on WhatsApp for Free"
 description: "A step-by-step guide to putting an AI assistant on WhatsApp that works on your own files, answers only you, and costs close to nothing. About 60 lines of code."
 pubDate: "Nov 21 2026"
-heroImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=630&fit=crop"
+heroImage: "/images/blog/founderos-07-hero.jpg"
 hidden: true
 ---
 
-**A nine-part series on building a personal operating system:**
+**A ten-part series on building a personal operating system:**
 
 1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
 2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
@@ -17,6 +17,7 @@ hidden: true
 7. **How to Run Your Own AI Assistant on WhatsApp for Free** (this post)
 8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
 9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
+10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
 
 The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog). This post stands on its own, so you can read it without the others.
 

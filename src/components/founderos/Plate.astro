@@ -1,0 +1,23 @@
+---
+// An engraved "plate" for the Founder OS diagrams: cream card, ink frame, thin inner rule, hatched shadow.
+// Used inside an <svg> that includes <EngraveDefs />. Added 8 Dec 2026.
+interface Props {
+  x: number; y: number; w: number; h: number;
+  r?: number;            // corner radius
+  shadow?: boolean;      // hatched offset shadow
+  strong?: boolean;      // heavier frame, for the item that matters most
+  dashed?: boolean;      // for things that happen on their own (while I'm away)
+  panel?: boolean;       // a grouping panel: lighter frame, no shadow
+  fill?: string;
+}
+const { x, y, w, h, r = 6, shadow = true, strong = false, dashed = false, panel = false, fill = "#faf8f4" } = Astro.props;
+const INK = "#0f766e";
+const off = strong ? 5 : 4;
+---
+<g>
+  {shadow && !panel && <rect x={x + off} y={y + off} width={w} height={h} rx={r} fill="url(#eH)" />}
+  <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} stroke={INK}
+        stroke-width={strong ? 1.8 : panel ? 0.8 : 1.15} stroke-dasharray={dashed ? "5 4" : undefined} filter="url(#eInk)" />
+  {!dashed && !panel && <rect x={x + 3.5} y={y + 3.5} width={w - 7} height={h - 7} rx={Math.max(r - 3, 1)} fill="none" stroke={INK}
+        stroke-width={strong ? 0.8 : 0.45} opacity={panel ? 0.6 : 0.9} />}
+</g>
