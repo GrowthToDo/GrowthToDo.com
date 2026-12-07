@@ -37,6 +37,8 @@ That is the [working operating system](/founder-os). Here is how it is built.
 
 The organizing layer lives in an [Obsidian](https://obsidian.md) vault. I subscribed to Obsidian Sync today (for the first time), so the vault now stays in sync across my Mac and phone instantly.
 
+Obsidian keeps everything as plain files on my own disk, which mattered more than I knew at the start. Steph Ango ([kepano](https://x.com/kepano)), who runs Obsidian, later made the case in [Interoperable Context](https://interoperable.md/) ([his post](https://x.com/kepano/status/2130033730664452365)): files you own can be read by any app or agent, with no login and no one's permission.
+
 Inside the vault is a command center folder split into two layers:
 
 **Context/: the reference layer.** Static documents that rarely change. A master context document that orients Claude Code at the start of every session. A per-project context file for each of my projects, Agency, SSAI, EduMyna, and so on. Each one has the same four sections: current status, recent decisions, what is in flight, open questions. These files stay clean and current. They are the distilled picture of where each project stands right now.
