@@ -28,6 +28,39 @@ const rays = Array.from({ length: 64 }, (_, i) => {
   return { x1: +(450 + r1 * Math.cos(a)).toFixed(1), y1: +(300 + r1 * Math.sin(a)).toFixed(1), x2: +(450 + r2 * Math.cos(a)).toFixed(1), y2: +(300 + r2 * Math.sin(a)).toFixed(1), w: i % 2 ? 0.8 : 1.1 };
 });
 
+const layers = [
+  {
+    img: "memory", name: "Memory", current: "Obsidian",
+    body: "The surface we both read and write. Long-term context that barely changes, plus working memory that gets processed daily and cleared into the log.",
+    alt: "Engraving of a filing cabinet standing in a field, one drawer open with pages in it, and a small figure beside it.",
+  },
+  {
+    img: "knowhow", name: "Know-how", current: "routine and skill folders",
+    body: "Routines are jobs I want done, skills are things the AI knows how to do. Both are plain text, and both computers load them.",
+    alt: "Engraving of a workshop wall with tools on pegs and a figure hanging a new hammer onto its painted outline.",
+  },
+  {
+    img: "model", name: "The model", current: "Claude, plus Qwen at home",
+    body: "Claude does the thinking and writing. A small free model at home does private, repetitive work, and nothing it reads leaves the house.",
+    alt: "Engraving of a lighthouse far off on the horizon and a cottage on a dune close by.",
+  },
+  {
+    img: "dictation", name: "Dictation", current: "Voicenotes",
+    body: "Turns speech into text the model can act on. The layer that makes \"by voice\" actually true.",
+    alt: "Engraving of a gramophone horn whose sound turns into lines of writing on a page.",
+  },
+  {
+    img: "interface", name: "The interface", current: "terminal, Agent Board, WhatsApp and Telegram",
+    body: "Where I talk to the agents: at my computer, on one screen that shows them all, or in a chat on my phone.",
+    alt: "Engraving of a signal box: a board of lamps above a row of levers, with a signalman at one lever.",
+  },
+  {
+    img: "always-on", name: "Always on", current: "a spare computer at home",
+    body: "Never switches off. It sends my list at 7 AM, answers my phone, and closes the day at 11:55 PM while I sleep.",
+    alt: "Engraving of a windmill turning at night on a hill beside a house with one lit window.",
+  },
+];
+
 const stats = [
   { value: "6", label: "life areas, one structure" },
   { value: "Many", label: "AI agents in parallel, one screen" },
@@ -80,6 +113,13 @@ const fixed = [
       </p>
     </header>
 
+    <!-- Hero illustration (drawn in code: scripts/illustrations/engrave.py scene0) -->
+    <figure class="mb-12 -mx-1 md:-mx-10">
+      <img src="/images/blog/founderos-00-hero.jpg" width="1200" height="630" loading="eager"
+           alt="Engraving of a house on a hill, daylight on the left and night on the right. A figure at the door sends out several carrier pigeons at once, while a windmill keeps turning on the night side."
+           class="w-full h-auto rounded-2xl border border-base-content/10" />
+    </figure>
+
     <!-- Stat band -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-base-content/10 border border-base-content/10 rounded-2xl overflow-hidden mb-16">
       {stats.map((s) => (
@@ -107,55 +147,26 @@ const fixed = [
         </p>
       </div>
 
-      <!-- Four swappable layers -->
+      <!-- Six swappable layers, each with an engraved vignette (scripts/illustrations/layers.py) -->
       <div class="mb-12">
-        <h3 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-2">Four layers, not a locked stack</h3>
+        <h3 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-2">Six layers, not a locked stack</h3>
         <p class="font-serif text-lg leading-relaxed text-base-content/75 mb-5 max-w-2xl">
           This isn't a product stack, it's an architecture. Each layer does one job, and the tool
           named below it is just my current pick for that job. Swap any one out without breaking
           the shape.
         </p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="border border-base-content/10 rounded-2xl p-5 bg-base-100">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center">
-                <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" /></svg>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {layers.map((l) => (
+            <div class="border border-base-content/10 rounded-2xl overflow-hidden bg-base-100 flex flex-col">
+              <img src={`/images/founder-os/layer-${l.img}.jpg`} width="800" height="500" loading="lazy" alt={l.alt}
+                   class="w-full h-auto border-b border-base-content/10" />
+              <div class="p-5">
+                <p class="font-serif text-lg text-base-content mb-1">{l.name}</p>
+                <p class="font-sans text-xs font-semibold uppercase tracking-wide text-base-content/35 mb-1.5">currently: {l.current}</p>
+                <p class="font-sans text-sm text-base-content/55 leading-snug">{l.body}</p>
               </div>
-              <p class="font-serif text-lg text-base-content">Memory</p>
             </div>
-            <p class="font-sans text-xs font-semibold uppercase tracking-wide text-base-content/35 mb-1.5">currently: Obsidian</p>
-            <p class="font-sans text-sm text-base-content/55 leading-snug">The surface we both read and write. Long-term context that barely changes, plus working memory that gets processed daily and cleared into the log.</p>
-          </div>
-          <div class="border border-base-content/10 rounded-2xl p-5 bg-base-100">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center">
-                <svg class="w-4 h-4 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z" /></svg>
-              </div>
-              <p class="font-serif text-lg text-base-content">The model</p>
-            </div>
-            <p class="font-sans text-xs font-semibold uppercase tracking-wide text-base-content/35 mb-1.5">currently: Claude Code</p>
-            <p class="font-sans text-sm text-base-content/55 leading-snug">The reasoning and writing engine. Whichever LLM earns the trust right now — the architecture doesn't care which.</p>
-          </div>
-          <div class="border border-base-content/10 rounded-2xl p-5 bg-base-100">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center">
-                <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75a1.5 1.5 0 0 1 1.5-1.5h13.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V6.75zM7 10l2.5 2.5L7 15M12.5 15h4" /></svg>
-              </div>
-              <p class="font-serif text-lg text-base-content">The interface</p>
-            </div>
-            <p class="font-sans text-xs font-semibold uppercase tracking-wide text-base-content/35 mb-1.5">currently: terminal, a dashboard and phone chat</p>
-            <p class="font-sans text-sm text-base-content/55 leading-snug">Where I talk to the agents: at my computer, on one screen that shows them all, or in a chat window on my phone.</p>
-          </div>
-          <div class="border border-base-content/10 rounded-2xl p-5 bg-base-100">
-            <div class="flex items-center gap-2.5 mb-2">
-              <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center">
-                <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM6 11a6 6 0 0 0 12 0M12 18v3" /></svg>
-              </div>
-              <p class="font-serif text-lg text-base-content">Dictation</p>
-            </div>
-            <p class="font-sans text-xs font-semibold uppercase tracking-wide text-base-content/35 mb-1.5">currently: Voicenotes</p>
-            <p class="font-sans text-sm text-base-content/55 leading-snug">Turns speech into text the model can act on. The layer that makes "by voice" actually true.</p>
-          </div>
+          ))}
         </div>
       </div>
 

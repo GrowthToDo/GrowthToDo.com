@@ -66,3 +66,17 @@ Numbered as the batch script expects: save Gemini's images as 1.png ... 10.png (
    SCENE: A workshop wall with a long rack of hand tools, each hanging on its own peg; a small figure reaches up to hang a new hammer onto an empty peg where its outline is painted.
 
 Then: `python3 scripts/illustrations/apply_heroes.py <folder>` converts all of them and sets each post's heroImage.
+
+## The FounderOS hub page (/founder-os), scene0 (8 Dec 2026)
+
+One house, day and night: a cottage on a hill, daylight with an engraved sun on the left, night with a moon on the right;
+the figure at the door sends several carrier pigeons out at once (agents in parallel) and a windmill keeps turning on the
+night side (work that runs while he's away). Render with `engrave.py 0 && render.sh 0` → `public/images/blog/founderos-00-hero.jpg`.
+
+## Layer cards on /founder-os (8 Dec 2026)
+
+Six 400x250 vignettes, one per layer, each borrowing its scene from the post that introduced it: Memory (the cabinet, Part 1),
+Know-how (the tool wall, Part 11), The model (far lighthouse and near cottage, Part 10), Dictation (a horn whose sound becomes
+writing), The interface (the signal box, Part 9), Always on (the windmill at night, from the hub hero). Drawn in
+`scripts/illustrations/layers.py`, rendered at 2x by `render_layers.sh` → `public/images/founder-os/layer-*.jpg`.
+A new layer = a new function in LAYERS plus an entry in the `layers` array in `src/pages/founder-os/index.astro`.

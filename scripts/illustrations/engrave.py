@@ -959,7 +959,101 @@ def scene9():
     return s
 
 
-SCENES = {1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10, 11: scene11}
+def scene0():
+    """FounderOS hub page: one house on a hill, day on the left and night on the right; the figure at the door sends out
+    many carrier pigeons at once (agents in parallel), and on the night side a windmill keeps turning on its own."""
+    s = Svg(100)
+    # ---- sky: paper by day on the left, engraved night thickening to the right
+    mx, my, mr = 1060, 92, 30
+    y = 0
+    while y < 360:
+        t = y / 360
+        xs = 380
+        while xs < W:
+            xe = min(W, xs + s.r.uniform(40, 200))
+            u = (xs - 380) / (W - 380)                       # 0 at dusk edge, 1 at the right
+            w = (0.12 + 0.95 * u ** 1.2) * (1 - t * 0.8)
+            segs = [(xs, xe)]
+            if abs(y - my) < mr + 10:
+                dx = math.sqrt((mr + 10) ** 2 - (y - my) ** 2)
+                segs = [(a, b) for a, b in ((xs, min(xe, mx - dx)), (max(xs, mx + dx), xe)) if b - a > 1]
+            for a, b in segs:
+                if s.r.random() < 0.25 + u * 0.75 - t * 0.3 and w > 0.1:
+                    s.poly([(a, y + s.r.uniform(-.3, .3)), (b, y + s.r.uniform(-.3, .3))], w=w)
+            xs = xe + s.r.uniform(2, 7)
+        y += 3.4 * (1 + t * 0.7)
+    s.moon(mx, my, mr, 0.35)
+    for _ in range(22):
+        x, yy = s.r.uniform(860, W - 10), s.r.uniform(15, 230)
+        if math.hypot(x - mx, yy - my) > mr + 16:
+            s.add(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{s.r.uniform(1.1, 2.0):.1f}" fill="{PAPER}"/>')
+    # sun on the day side: alternating long and short rays, like the engraved sun in the page diagram
+    sx, sy = 150, 120
+    s.add(f'<circle cx="{sx}" cy="{sy}" r="26" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>')
+    s.add(f'<circle cx="{sx}" cy="{sy}" r="21" fill="none" stroke="{INK}" stroke-width="0.5"/>')
+    for i in range(48):
+        a = i * math.pi * 2 / 48
+        r1, r2 = 33, (52 if i % 2 == 0 else 43)
+        s.poly([(sx + r1 * math.cos(a), sy + r1 * math.sin(a)), (sx + r2 * math.cos(a), sy + r2 * math.sin(a))], w=1.0 if i % 2 == 0 else 0.6)
+    # ---- far hills along the horizon
+    far = lambda x: 372 - gauss(x, 180, 160, 26) - gauss(x, 470, 140, 14) - gauss(x, 860, 170, 30) - gauss(x, 1120, 120, 18)
+    s.land(far, 0, W, 470, gap=3.0, light_w=0.35, shade_w=0.75, outline_w=0.8)
+    # ---- right knoll with the windmill and the village (night side)
+    knoll = lambda x: 410 - gauss(x, 960, 150, 52)
+    s.land(knoll, 760, W, H + 30, gap=3.4, light_w=0.45, shade_w=1.0, outline_w=1.0)
+    wx, wy = 965, knoll(965) + 4
+    tw = f"M{wx - 20},{wy} L{wx - 12},{wy - 92} L{wx + 12},{wy - 92} L{wx + 20},{wy} Z"
+    s.add(f'<path d="{tw}" fill="{PAPER}"/>')
+    s.hatch(f"M{wx + 2},{wy} L{wx + 2},{wy - 92} L{wx + 12},{wy - 92} L{wx + 20},{wy} Z", angle=90, gap=1.7, w=0.8, bbox=(wx - 22, wy - 100, wx + 22, wy))
+    s.path(tw, w=1.1)
+    s.add(f'<rect x="{wx - 7}" y="{wy - 60}" width="8" height="11" fill="{PAPER}" stroke="{INK}" stroke-width="0.9"/>')
+    s.glow(wx - 3, wy - 54, 6, 18, 2)
+    s.path(f"M{wx - 15},{wy - 92} Q{wx},{wy - 116} {wx + 15},{wy - 92} Z", w=1.1, fill=PAPER)
+    hx, hy = wx - 2, wy - 100
+    for k in range(4):   # four sails, caught mid-turn
+        a = math.radians(28 + k * 90)
+        ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux
+        p0 = (hx + ux * 8, hy + uy * 8); p1 = (hx + ux * 78, hy + uy * 78)
+        s.poly([(hx, hy), p1], w=1.4)
+        q = [(p0[0] + nx * 1, p0[1] + ny * 1), (p1[0] + nx * 1, p1[1] + ny * 1), (p1[0] + nx * 15, p1[1] + ny * 15), (p0[0] + nx * 15 + ux * 14, p0[1] + ny * 15 + uy * 14)]
+        s.poly(q, w=0.9, close=True, fill=PAPER)
+        for j in range(1, 6):
+            f = 0.12 + j * 0.15
+            s.poly([(hx + ux * 78 * f + nx, hy + uy * 78 * f + ny), (hx + ux * 78 * f + nx * 15, hy + uy * 78 * f + ny * 15)], w=0.6)
+        s.poly([(p0[0] + nx * 8, p0[1] + ny * 8), (p1[0] + nx * 8, p1[1] + ny * 8)], w=0.5)
+    s.add(f'<circle cx="{hx}" cy="{hy}" r="3.2" fill="{INK}"/>')
+    # motion arc: it keeps turning on its own
+    s.path(f"M{hx + 58},{hy - 66} A88,88 0 0,1 {hx + 90},{hy - 8}", w=0.6, op=0.7, extra='stroke-dasharray="2 4"')
+    s.path(f"M{hx + 90},{hy - 8} l-6,-5 m6,5 l2,-7", w=0.7, op=0.8)
+    for vx, vw, vh in ((850, 34, 22), (1065, 38, 24), (1120, 30, 20)):
+        s.frame_house(vx, knoll(vx + vw / 2) + 5, vw, vh, side=10, door=False)
+    # ---- the main hill with the house
+    hill = lambda x: 452 - gauss(x, 560, 230, 128) + gauss(x, 160, 120, 10) + max(0, x - 820) ** 2 / 2200
+    s.land(hill, 0, W, H + 30, gap=4.8, fade=560)
+    s.stipple(0, W, 540, H, 1300, bias=2.4)
+    for gx in (70, 150, 250, 350, 800, 880):
+        s.grass(gx, hill(gx) + 2, n=10, h=12)
+    cx = 530
+    cy = hill(cx + 50) + 6
+    s.frame_house(cx, cy, 104, 66, side=36)
+    s.path(f"M{cx + 86},{cy - 66 - 30} v-26 h10 v{26 + 14:.0f}", w=1.1, fill=PAPER)   # chimney
+    for k in range(3):
+        s.path(f"M{cx + 91 + k * 6},{cy - 128 - k * 16} q10,-8 0,-16", w=0.6, op=0.7 - k * 0.15)
+    # the figure beside the door, arm raised, sending the birds out
+    fx = cx - 26
+    s.figure(fx, hill(fx) + 3, 1.2, "arm")
+    # ---- many pigeons going out at once, each on its own dotted trail
+    ox, oy = fx + 10, hill(fx) + 3 - 48
+    flights = [((380, 150), (200, 175), 1.25), ((450, 60), (330, 70), 1.05),
+               ((560, 40), (700, 85), 1.15), ((640, 140), (820, 150), 1.35), ((720, 90), (1150, 262), 1.2)]
+    for ctl, end, sc in flights:
+        pts = bez((ox, oy), ctl, end, 50)
+        s.add('<g opacity="0.6">'); s.dotted(pts[3:-4], r=0.85, step=8); s.add('</g>')
+        s.bird(end[0], end[1], s=sc, w=1.5)
+    return s
+
+
+SCENES = {0: scene0, 1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10, 11: scene11}
 
 
 def main(a):
