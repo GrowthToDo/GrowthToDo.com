@@ -6,24 +6,6 @@ heroImage: "/images/blog/founderos-08-hero.jpg"
 hidden: true
 ---
 
-**An eleven-part series on building a personal operating system:**
-
-1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
-2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
-3. [The Real Test of a System Is Handing It to Someone Else](/blog/the-real-test-of-a-system-is-handing-it-to-someone-else)
-4. [The System Is Not Its Tools](/blog/the-system-is-not-its-tools)
-5. [An Audit of My Follow-Up Pipeline Found 55% Was Overdue](/blog/an-audit-of-my-follow-up-pipeline-found-55-was-overdue)
-6. [My Operating System Now Closes the Day Without Me](/blog/my-operating-system-now-closes-the-day-without-me)
-7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
-8. **Neat Books and a Real Financial Plan, Without Learning Accounting** (this post)
-9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
-10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
-11. [Teaching My System a New Skill](/blog/teaching-my-system-a-new-skill)
-
-The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog). This post stands on its own, so you can read it without the others.
-
----
-
 Most founders I know keep their money in four or five places: a business account, a personal account, a credit card or two, and a few friends who owe them something. Nobody wants to be the person who reconciles all of that every month, so it does not get done. Then tax season arrives, or a big decision, and nobody can say what the business actually earns or what living costs.
 
 This week my assistant started doing that work. I am not an accountant and I did not write any accounting software. What I did was set up a few habits and write a short list of rules. This post is about what that makes possible, and how you would set it up yourself.

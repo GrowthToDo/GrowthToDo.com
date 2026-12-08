@@ -1,0 +1,25 @@
+---
+// Compact list of the FounderOS series (8 Dec 2026). On a post it sits at the end with the current part marked;
+// on /founder-os it lists every part. Data: src/data/founderosSeries.ts.
+import { founderosSeries } from "../../data/founderosSeries";
+interface Props { current?: number | null; heading?: string; footer?: boolean }
+const { current = null, heading = "The FounderOS series", footer = true } = Astro.props;
+---
+<nav id="series" aria-label="FounderOS series" class="not-prose border-t border-base-content/10 pt-6">
+  <p class="font-sans text-xs font-semibold uppercase tracking-widest text-base-content/40 mb-3">{heading}</p>
+  <ol class="sm:columns-2 gap-x-8">
+    {founderosSeries.map((p, i) => (
+      <li class="flex items-baseline gap-2.5 py-1 break-inside-avoid">
+        <span class="font-mono text-xs text-teal-600 w-5 shrink-0 text-right">{i + 1}</span>
+        {current === i + 1
+          ? <span class="font-serif text-base text-base-content font-semibold">{p.short} <span class="font-sans text-xs font-normal text-base-content/40">(you are here)</span></span>
+          : <a href={p.href} title={p.title} class="font-serif text-base text-base-content/70 hover:text-teal-700 underline decoration-base-content/20 underline-offset-4 hover:decoration-teal-600">{p.short}</a>}
+      </li>
+    ))}
+  </ol>
+  {footer && <p class="font-sans text-sm text-base-content/50 mt-4">
+    The system is still changing: see the <a href="/founder-os" class="underline underline-offset-4 hover:text-teal-700">overview</a>,
+    the <a href="/founder-os/timeline" class="underline underline-offset-4 hover:text-teal-700">timeline</a> and the
+    <a href="/founder-os/changelog" class="underline underline-offset-4 hover:text-teal-700">changelog</a>.
+  </p>}
+</nav>

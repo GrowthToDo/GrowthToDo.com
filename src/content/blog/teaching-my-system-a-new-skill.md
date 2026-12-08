@@ -6,24 +6,6 @@ heroImage: "/images/blog/founderos-11-hero.jpg"
 hidden: true
 ---
 
-**An eleven-part series on building a personal operating system:**
-
-1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
-2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
-3. [The Real Test of a System Is Handing It to Someone Else](/blog/the-real-test-of-a-system-is-handing-it-to-someone-else)
-4. [The System Is Not Its Tools](/blog/the-system-is-not-its-tools)
-5. [An Audit of My Follow-Up Pipeline Found 55% Was Overdue](/blog/an-audit-of-my-follow-up-pipeline-found-55-was-overdue)
-6. [My Operating System Now Closes the Day Without Me](/blog/my-operating-system-now-closes-the-day-without-me)
-7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
-8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
-9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
-10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
-11. **Teaching My System a New Skill** (this post)
-
-The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog). This post stands on its own, so you can read it without the others.
-
----
-
 My system has a place for most things. Facts live in context files. Jobs that repeat live as routines. People have their own files. One screen shows every agent at work.
 
 Yesterday I downloaded a file called *map-story-collage.skill*. Inside were instructions and a few scripts that teach an AI to turn a voiceover into a short map video, the kind history channels make, drawn entirely in code. I asked my assistant if it could read it. It could. Then came the obvious question: where does this go?

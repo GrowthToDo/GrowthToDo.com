@@ -6,24 +6,6 @@ heroImage: "/images/blog/founderos-03-hero.jpg"
 hidden: true
 ---
 
-**An eleven-part series on building a personal operating system:**
-
-1. [My New Operating System for Work](/blog/my-new-operating-system-for-work)
-2. [My Operating System, One Month Later](/blog/my-operating-system-one-month-later)
-3. **The Real Test of a System Is Handing It to Someone Else** (this post)
-4. [The System Is Not Its Tools](/blog/the-system-is-not-its-tools)
-5. [An Audit of My Follow-Up Pipeline Found 55% Was Overdue](/blog/an-audit-of-my-follow-up-pipeline-found-55-was-overdue)
-6. [My Operating System Now Closes the Day Without Me](/blog/my-operating-system-now-closes-the-day-without-me)
-7. [How to Run Your Own AI Assistant on WhatsApp for Free](/blog/how-to-run-your-own-ai-assistant-on-whatsapp-for-free)
-8. [Neat Books and a Real Financial Plan, Without Learning Accounting](/blog/neat-books-and-a-real-financial-plan-without-learning-accounting)
-9. [One Screen for All My AI Agents](/blog/one-screen-for-all-my-ai-agents)
-10. [My System No Longer Runs on Claude Alone](/blog/my-system-no-longer-runs-on-claude-alone)
-11. [Teaching My System a New Skill](/blog/teaching-my-system-a-new-skill)
-
-The system is live and still changing: see the [FounderOS overview](/founder-os) and its [changelog](/founder-os/changelog).
-
----
-
 A month ago I wrote about [the operating system I built for my work](/blog/my-new-operating-system-for-work/). Plain markdown files, one folder per area of my life, an AI agent that navigates all of it by voice. It changed how I work, and I have run it every day since.
 
 Today I did something different. I sat down with a friend, someone I build one of my products with, to set the same system up for him.

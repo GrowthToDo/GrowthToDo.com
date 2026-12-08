@@ -2,12 +2,15 @@
 import { type BlogSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
 import UpdatesSignup from "../components/UpdatesSignup.astro";
+import SeriesNav from "../components/founderos/SeriesNav.astro";
+import { founderosSeries, seriesPart } from "../data/founderosSeries";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
 
-export interface Props extends BlogSchema {}
+export interface Props extends BlogSchema { slug?: string }
 
-const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], slug } = Astro.props;
+const part = slug ? seriesPart(`/blog/${slug}`) : null;
 dayjs.extend(localizedFormat);
 const displayDate = dayjs(pubDate).format("ll");
 
@@ -56,8 +59,17 @@ const isExternalImage = typeof heroImage === 'string' && heroImage.startsWith('h
 
       <div class="border-t border-base-content/10 !mb-12"></div>
 
+      {part && (
+        <p class="not-prose font-sans text-sm text-base-content/50 !mb-10">
+          Part {part} of {founderosSeries.length} in the <a href="/founder-os" class="underline underline-offset-4 hover:text-teal-700">FounderOS</a> series.
+          The other parts are <a href="#series" class="underline underline-offset-4 hover:text-teal-700">listed at the end</a>.
+        </p>
+      )}
+
       <!-- Content -->
       <slot />
+
+      {part && <div class="!mt-14"><SeriesNav current={part} /></div>}
 
       <!-- Newsletter signup -->
       <div class="!mt-16 not-prose">
