@@ -3,6 +3,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const changelog = [
   {
+    date: '2026-12-21',
+    version: '1.33.0',
+    title: 'Unlisted press coverage page',
+    changes: [
+      {
+        category: 'Content',
+        items: [
+          'new unlisted page at /press-mentions: media coverage of Startup Village, SV.CO and Pupilfirst, with a short note on the founder\'s role; not in the menu, hidden from search engines and left out of the sitemap',
+        ],
+      },
+      {
+        category: 'Technical',
+        items: [
+          'pages can now ask for noindex through the base layout, and the sitemap skips /press-mentions',
+        ],
+      },
+    ],
+  },
+  {
     date: '2026-12-08',
     version: '1.32.0',
     title: 'FounderOS page: hero illustration, six layers, shorter series list',

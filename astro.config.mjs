@@ -15,5 +15,5 @@ export default defineConfig({
   redirects: {
     '/blog/the-system-was-lying-to-me': '/blog/an-audit-of-my-follow-up-pipeline-found-55-was-overdue',
   },
-  integrations: [mdx(), sitemap(), tailwind()]
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/press-mentions') }), tailwind()]
 });

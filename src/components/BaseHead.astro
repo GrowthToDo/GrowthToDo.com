@@ -8,9 +8,10 @@ export interface Props {
 	description: string;
 	image?: string;
 	ogType?: string;
+	noindex?: boolean;
 }
 
-const { title, description, image = '/social_img.jpg', ogType = 'website' } = Astro.props;
+const { title, description, image = '/social_img.jpg', ogType = 'website', noindex = false } = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -20,6 +21,7 @@ const { title, description, image = '/social_img.jpg', ogType = 'website' } = As
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
