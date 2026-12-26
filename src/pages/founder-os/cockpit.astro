@@ -1,0 +1,28 @@
+---
+// Full-screen view of the Cockpit demo (made-up data). The demo is its own Netlify site: Meta/repos/cockpit-demo.
+const demo = import.meta.env.DEV ? "http://localhost:3897/" : "https://founder-cockpit-demo.netlify.app/";
+const title = "Cockpit: a demo with sample data";
+const description = "The dashboard a founder uses to run companies, money, health and people with AI agents. Click around: everything in it is made up.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#08183A" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://growthtodo.com/founder-os/cockpit" />
+    <link rel="icon" href="/favicon.svg" />
+    <style is:inline>
+      html, body { margin: 0; height: 100%; background: #08183a; overflow: hidden; }
+      iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
+    </style>
+  </head>
+  <body>
+    <iframe src={demo} title="Cockpit demo with sample data"></iframe>
+  </body>
+</html>
