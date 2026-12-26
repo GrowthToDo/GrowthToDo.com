@@ -320,6 +320,73 @@ def scene10():
     return s
 
 
+def scene12():
+    """Every To-Do Has to Feed Something (Part 12): seven garden beds running to the horizon, one gone bare; a figure with a watering can beside it."""
+    s = Svg(12)
+    hz, vx, vy = 300, 640, 215
+    # far hills and a small sun
+    s.add(f'<circle cx="930" cy="150" r="30" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
+    for k in range(28):
+        a = k * math.pi / 14
+        r1, r2 = 38, 52 if k % 2 else 62
+        s.path(f"M{930 + r1 * math.cos(a):.1f},{150 + r1 * math.sin(a):.1f} L{930 + r2 * math.cos(a):.1f},{150 + r2 * math.sin(a):.1f}", w=0.8)
+    far = lambda x: 268 + 16 * math.sin(x / 150) + 9 * math.sin(x / 61 + 1)
+    s.land(far, 0, W, hz + 2, gap=5.0, light_w=0.35, shade_w=0.8, outline_w=0.9)
+    s.add(f'<rect x="0" y="{hz}" width="{W}" height="{H - hz}" fill="{PAPER}"/>')
+    s.poly([(0, hz), (W, hz)], w=1.0)
+    s.frame_house(214, hz + 3, 44, 27, side=16)
+    for tx, ts in ((190, 0.6), (290, 0.5), (1040, 0.65), (1075, 0.5)):
+        s.tree(tx, hz + 3, ts)
+    # beds: edges run from the front of the picture to one vanishing point
+    def at(xf, y):                       # xf = x at y = 600
+        return vx + (xf - vx) * (y - vy) / (600 - vy)
+    y0, y1, bare = hz + 16, 596, 4
+    growth = [1.0, 0.62, 1.15, 0.8, 0, 1.05, 0.5]
+    beds = [(vx - 700 + i * 200, vx - 700 + i * 200 + 142) for i in range(7)]
+    for i, (a, b) in enumerate(beds):
+        d = f"M{at(a, y0):.1f},{y0} L{at(b, y0):.1f},{y0} L{at(b, y1):.1f},{y1} L{at(a, y1):.1f},{y1} Z"
+        if i != bare:
+            # furrows across the bed, closer together with distance
+            y = y0
+            while y < y1:
+                t = (y - y0) / (y1 - y0)
+                s.poly([(at(a, y), y), ((at(a, y) + at(b, y)) / 2, y + 1 + 3 * t), (at(b, y), y)], w=0.4 + 0.5 * t, op=0.8)
+                y += 3 + 7 * t
+        s.path(d, w=1.1)
+        side = f"M{at(b, y0):.1f},{y0} L{at(b, y1):.1f},{y1} L{at(b + 12, y1):.1f},{y1} L{at(b + 12, y0):.1f},{y0} Z"
+        s.hatch(side, angle=0, gap=2.2, w=0.7, bbox=(at(b, y1) - 420 if at(b, y1) < vx else vx, y0, at(b + 12, y1) + 420, y1))
+        # the crop, back to front
+        y = y0 + 4
+        while y < y1 - 2:
+            t = (y - y0) / (y1 - y0)
+            sc = 0.2 + 0.95 * t
+            if i == bare:
+                if s.r.random() < 0.5:   # cracks in dry soil
+                    x = at(s.r.uniform(a + 20, b - 20), y)
+                    s.path(f"M{x:.1f},{y:.1f} l{9 * sc:.1f},{4 * sc:.1f} l{7 * sc:.1f},{-3 * sc:.1f} m{-7 * sc:.1f},{3 * sc:.1f} l{3 * sc:.1f},{8 * sc:.1f}", w=0.5 + 0.4 * t, op=0.8)
+            else:
+                for fx in (0.2, 0.5, 0.8):
+                    x = at(a + (b - a) * fx, y) + s.r.uniform(-2, 2) * sc
+                    h = 34 * sc * growth[i] * s.r.uniform(0.85, 1.12)
+                    s.path(f"M{x:.1f},{y:.1f} q{1.5 * sc:.1f},{-h / 2:.1f} 0,{-h:.1f}", w=0.7 + 0.7 * t)
+                    for k in range(1, 4):
+                        yy, L = y - h * k / 3.6, 11 * sc * (1.15 - k * 0.2)
+                        for sg in (-1, 1):
+                            s.path(f"M{x:.1f},{yy:.1f} q{sg * L * 0.5:.1f},{-L * 0.75:.1f} {sg * L:.1f},{-L * 0.35:.1f} q{-sg * L * 0.45:.1f},{L * 0.45:.1f} {-sg * L:.1f},{L * 0.35:.1f} Z", w=0.5 + 0.35 * t, fill=PAPER if sg < 0 else INK)
+            y += 5 + 27 * t
+    # the figure at the bare bed, watering can tipped over the soil
+    fx, fy, fs = at(beds[bare][0] + 22, 500), 500, 2.1
+    s.figure(fx, fy, fs, "stand")
+    cx, cy = fx + 30, fy - 48
+    s.path(f"M{fx + 6},{fy - 58} L{cx - 2},{cy - 10}", w=4.2, c=INK2)
+    s.add(f'<g transform="translate({cx:.1f},{cy:.1f}) rotate(24)"><path d="M-9,-9 h18 v18 h-18 Z M9,5 L26,-7 l4,5 L9,9 Z" fill="{INK2}"/>'
+          f'<path d="M-7,-9 a8,8 0 0,1 14,0" fill="none" stroke="{INK2}" stroke-width="2"/></g>')
+    for k in range(6):
+        s.path(f"M{cx + 29 + k * 1.6:.1f},{cy + 9 + k * 0.6:.1f} q{4 + k * 2:.1f},{12} {5 + k * 3.4:.1f},{34 + k * 1.5:.1f}", w=0.8, extra='stroke-dasharray="4 3"')
+    s.stipple(0, W, 560, H, 420, bias=2.2)
+    return s
+
+
 def scene11():
     """Skills (Part 11): a workshop tool wall, every tool on its own peg; a figure hangs a new one onto its empty painted outline."""
     s = Svg(11)
@@ -1053,7 +1120,7 @@ def scene0():
     return s
 
 
-SCENES = {0: scene0, 1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10, 11: scene11}
+SCENES = {0: scene0, 1: scene1, 2: scene2, 3: scene3, 4: scene4, 5: scene5, 6: scene6, 7: scene7, 8: scene8, 9: scene9, 10: scene10, 11: scene11, 12: scene12}
 
 
 def main(a):

@@ -12,6 +12,7 @@ export const founderosSeries = [
   { short: "One screen for all agents", title: "One Screen for All My AI Agents", href: "/blog/one-screen-for-all-my-ai-agents" },
   { short: "Not Claude alone", title: "My System No Longer Runs on Claude Alone", href: "/blog/my-system-no-longer-runs-on-claude-alone" },
   { short: "Teaching it a skill", title: "Teaching My System a New Skill", href: "/blog/teaching-my-system-a-new-skill" },
+  { short: "What is it all for", title: "Every To-Do Has to Feed Something", href: "/blog/every-to-do-has-to-feed-something" },
 ];
 
 export function seriesPart(href: string) {

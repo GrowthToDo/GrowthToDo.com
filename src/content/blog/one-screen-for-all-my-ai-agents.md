@@ -6,6 +6,8 @@ heroImage: "/images/blog/founderos-09-hero.jpg"
 hidden: true
 ---
 
+*Update, December 2026: this screen has since grown into Cockpit. The [FounderOS page](/founder-os) shows what it does now.*
+
 There is no limit on how many AI agents I can run at once. Each one gets its own window and its own job: one drafts an investor update, one fixes the website, one researches podcast guests. Starting another costs nothing.
 
 Keeping track of them was the hard part. Every window looked the same. Some had finished an hour earlier and were sitting there waiting for my answer. Some were stuck on a question. I found one I had forgotten about for a month. More agents meant more work done in theory, and more time hunting through windows in practice.

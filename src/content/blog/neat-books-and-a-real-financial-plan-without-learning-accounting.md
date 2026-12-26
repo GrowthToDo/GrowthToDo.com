@@ -40,7 +40,7 @@ You do not need to build this all at once. Here is the order I would follow.
 
 ## Guardrails worth copying
 
-Passwords stay in a file that only you save. The assistant never asks for them in chat. It can send email only to your own addresses, and anything for another person comes to you as a draft. Sensitive money files stay on your own machines. They do not go into public tools or shared documents. A job that does not match the numbers stops and says so, instead of guessing.
+Passwords stay in a file that only you save. The assistant never asks for them in chat. It can send email only to your own addresses, apart from a couple of fixed monthly emails I approved one by one. Anything else for another person comes to you as a draft. Sensitive money files stay on your own machines. They do not go into public tools or shared documents. A job that does not match the numbers stops and says so, instead of guessing.
 
 ## Where to start this week
 

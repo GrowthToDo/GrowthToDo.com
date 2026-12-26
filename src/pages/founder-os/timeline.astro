@@ -6,10 +6,12 @@ import { changelog, SERIES } from "../../data/founderos";
 
 const title = "FounderOS: Timeline";
 const description =
-  "How FounderOS got built, from a fortnightly review habit to a second AI running at home. Every step since day one, oldest first.";
+  "How FounderOS got built, from a fortnightly review habit to drafts prepared overnight. Every step since day one, oldest first.";
 
 // Simple line icons for the turning points (24px grid, stroked).
 const ICONS: Record<string, string> = {
+  map: "M9 4 3.5 6.5v13.5L9 17.5l6 2.5 5.5-2.5V4L15 6.5Z M9 4v13.5 M15 6.5V20",
+  moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z",
   calendar: "M4 5h16v15H4Z M4 10h16 M8 3v4 M16 3v4",
   layers: "M12 3 3 7.5 12 12l9-4.5Z M3 12l9 4.5 9-4.5 M3 16.5 12 21l9-4.5",
   list: "M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",

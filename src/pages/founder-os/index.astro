@@ -33,7 +33,7 @@ const rays = Array.from({ length: 64 }, (_, i) => {
 const layers = [
   {
     img: "memory", name: "Memory", current: "Obsidian",
-    body: "The surface we both read and write. Long-term context that barely changes, plus working memory that gets processed daily and cleared into the log.",
+    body: "The surface we both read and write. Long-term context that barely changes, plus working memory that gets processed daily and cleared into the log. Contacts and outreach sit in two small databases of my own.",
     alt: "Engraving of a filing cabinet standing in a field, one drawer open with pages in it, and a small figure beside it.",
   },
   {
@@ -52,34 +52,38 @@ const layers = [
     alt: "Engraving of a gramophone horn whose sound turns into lines of writing on a page.",
   },
   {
-    img: "interface", name: "The interface", current: "terminal, Agent Board, WhatsApp and Telegram",
-    body: "Where I talk to the agents: at my computer, on one screen that shows them all, or in a chat on my phone.",
+    img: "interface", name: "The interface", current: "Cockpit, the terminal, and chat on my phone",
+    body: "Where I talk to the agents: at my computer, on one screen that shows them all, or from my phone by text, voice or photo.",
     alt: "Engraving of a signal box: a board of lamps above a row of levers, with a signalman at one lever.",
   },
   {
     img: "always-on", name: "Always on", current: "a spare computer at home",
-    body: "Never switches off. It sends my list at 7 AM, answers my phone, and closes the day at 11:55 PM while I sleep.",
+    body: "Never switches off. It runs Cockpit, answers my phone, closes the day at 11:55 PM and drafts work at 2 AM while I sleep.",
     alt: "Engraving of a windmill turning at night on a hill beside a house with one lit window.",
   },
 ];
 
 const stats = [
-  { value: "6", label: "life areas, one structure" },
+  { value: "7", label: "life areas, and every to-do feeds one" },
   { value: "Many", label: "AI agents in parallel, one screen" },
-  { value: "100%", label: "plain text, no app" },
+  { value: "Mine", label: "plain text files I own, on my own computers" },
   { value: "Daily", label: "since May 2026" },
 ];
 
 const away = [
-  { when: "7 AM", title: "My list reaches my phone", body: "The few things I chose for today, before I open anything." },
-  { when: "Any time", title: "I can message it", body: "From my phone. It cannot send email; for other people it drafts." },
-  { when: "11:55 PM", title: "The day closes itself", body: "What I ticked off is logged and a one-screen summary is written." },
+  { when: "7 AM", title: "My list reaches my phone", body: "The few things I chose for today, and whatever was drafted overnight." },
+  { when: "Any time", title: "I can message it", body: "Log an expense, add a to-do, send a photo of a receipt. It cannot send email; for other people it drafts." },
+  { when: "11:55 PM", title: "The day closes itself", body: "What I ticked off is logged, finished to-dos are cleared and a one-screen summary is written." },
+  { when: "2 AM", title: "The night shift prepares", body: "Up to three to-dos get researched and drafted. It cannot send, publish, buy or contact anyone; the drafts wait for me." },
 ];
 
 const desk = [
   { when: "One screen", title: "Every agent in view", body: "My list for the day sits next to every agent that is running: the ones that need me, the ones working, the ones gone quiet." },
   { when: "One click", title: "Straight to the right one", body: "Click a card and that agent's window comes to the front. A new agent, or one handed a to-do, is a click too." },
   { when: "From the card", title: "Answer without switching", body: "Short replies and permission requests can be answered on the card itself, from my phone as well." },
+  { when: "The map", title: "Where the time went", body: "A card per life area: its goal, what got done in seven days, what is still open. A neglected area is easy to spot." },
+  { when: "Outreach", title: "Who to write to today", body: "People from several spreadsheets in one queue, with drafts and follow-up dates, joined to my contacts book." },
+  { when: "Money and health", title: "The numbers next to the work", body: "Spending, what I am owed and how my health is going, on the same screen as my list." },
 ];
 
 const fixed = [
@@ -271,7 +275,7 @@ const fixed = [
             <Plate x={530} y={318} w={136} h={40} r={20} />
             <use href="#eiClock" x="538" y="324" width="26" height="26"/>
             <text x="570" y="335" font-family={S} font-size="11.5" font-weight="600" fill={INK2}>also on a clock</text>
-            <text x="570" y="349" font-family={S} font-style="italic" font-size="10" fill={INK3}>7 AM &#183; 11:55 PM</text>
+            <text x="570" y="349" font-family={S} font-style="italic" font-size="10" fill={INK3}>2 &#183; 7 AM &#183; 11:55 PM</text>
             <Plate x={672} y={244} w={180} h={110} r={8} />
             <use href="#eiTray" x="686" y="254" width="24" height="24"/>
             <text x="716" y="271" font-family={S} font-size="14" fill={INK2}>You get</text>
@@ -306,21 +310,21 @@ const fixed = [
             <rect x="0" y="0" width="900" height="600" rx="16" filter="url(#ePaper)" pointer-events="none"/>
           </svg>
         </div>
-        <p class="font-sans text-sm text-base-content/45 mt-3">Plain files, not an app: what Steph Ango calls <a href="https://stephango.com/file-over-app" class="text-teal-600 hover:underline">file over app</a>. The clean layer stays readable; the messy layer absorbs the day.</p>
+        <p class="font-sans text-sm text-base-content/45 mt-3">The core is plain files, not an app: what Steph Ango calls <a href="https://stephango.com/file-over-app" class="text-teal-600 hover:underline">file over app</a>. The clean layer stays readable; the messy layer absorbs the day.</p>
       </div>
 
       <!-- ---- The lifecycle (flowchart) ---- -->
       <div>
         <h3 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-2">The lifecycle</h3>
         <p class="font-serif text-lg leading-relaxed text-base-content/75 mb-5 max-w-2xl">
-          And here is how a single item travels through it. A task is born in your to-dos, anything
-          through a person in your conversations, both get worked in the scratch pad, then wrap into
+          And here is how a single item travels through it. A task is born in your to-dos under
+          one of seven life areas, a thread waiting on a reply in your conversations, both get worked in the scratch pad, then wrap into
           the dated done log, which becomes tomorrow's summary. Every session opens and closes on its
           own.
         </p>
 
         <div class="diagram-wide rounded-2xl border border-base-content/10 bg-base-100 p-2 md:p-4 overflow-x-auto">
-          <svg viewBox="0 0 900 860" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lifecycle: the day opens on today's list; you speak or type; work goes to ToDos and people to Conversations; both are worked in the Working Doc; done items land in the Done Tracker; overnight they become the Daily Summary, which loops back to the next day's list.">
+          <svg viewBox="0 0 900 860" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lifecycle: the day opens on today's list; you speak or type; work goes to ToDos, sorted by life area, and threads waiting on a reply go to Conversations; both are worked in the Working Doc; done items land in the Done Tracker; overnight they become the Daily Summary, which loops back to the next day's list.">
             <rect x="0" y="0" width="900" height="860" rx="16" fill={PAPER}/>
             <g fill={INK} opacity="0.5">{dotsB.map((d) => <circle cx={d.x} cy={d.y} r={d.r} />)}</g>
             <!-- the loop back to tomorrow's list, drawn first so the cards sit on top of it -->
@@ -341,7 +345,7 @@ const fixed = [
             <text x="474" y="142" text-anchor="middle" font-family={S} font-style="italic" font-size="11.5" fill={INK3}>desk or phone</text>
 
             <text x="84" y="208" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.8" fill={INK}>WORK</text>
-            <text x="596" y="208" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.8" fill={INK}>PEOPLE</text>
+            <text x="596" y="208" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.8" fill={INK}>REPLIES</text>
             <Plate x={68} y={216} w={258} h={190} r={10} panel />
             <Plate x={574} y={216} w={258} h={210} r={10} panel />
 
@@ -351,12 +355,12 @@ const fixed = [
             <Plate x={84} y={228} w={226} h={160} r={7} />
             <use href="#eiList" x="98" y="242" width="24" height="24"/>
             <text x="128" y="259" font-family={S} font-size="14" font-weight="600" fill={INK2}>ToDos.md</text>
-            <text x="294" y="259" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>your own work</text>
+            <text x="294" y="259" text-anchor="end" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>by life area</text>
             <line x1="100" y1="272" x2="294" y2="272" stroke={INK} stroke-width="0.6"/>
-            <text x="104" y="297" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="297" font-family={S} font-size="13.5" fill={INK2}>Priority</text>
-            <text x="104" y="321" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="321" font-family={S} font-size="13.5" fill={INK2}>Up Next</text>
-            <text x="104" y="345" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="345" font-family={S} font-size="13.5" fill={INK2}>Backlog</text>
-            <text x="100" y="372" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>no people ever live here</text>
+            <text x="104" y="297" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="297" font-family={S} font-size="13.5" fill={INK2}>Cash Flow, Wealth</text>
+            <text x="104" y="321" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="321" font-family={S} font-size="13.5" fill={INK2}>Health, Family, Friends</text>
+            <text x="104" y="345" font-family={S} font-size="13" fill={INK}>&#10087;</text><text x="122" y="345" font-family={S} font-size="13.5" fill={INK2}>Power, Meta</text>
+            <text x="100" y="372" font-family={S} font-style="italic" font-size="10.5" fill={INK3}>nothing gets in without an area</text>
 
             <Plate x={590} y={228} w={226} h={182} r={7} />
             <use href="#eiChat" x="604" y="242" width="24" height="24"/>
@@ -406,7 +410,7 @@ const fixed = [
             <text x="82" y="576" font-family={F} font-size="10.5" font-weight="700" letter-spacing="1.6" fill={INK}>WHILE I'M AWAY</text>
             <use href="#eiClock" x="80" y="584" width="22" height="22"/>
             <text x="108" y="600" font-family={S} font-size="13.5" font-weight="600" fill={INK2}>7 AM</text>
-            <text x="82" y="620" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>my list reaches my phone</text>
+            <text x="82" y="620" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>my list and drafts arrive</text>
             <use href="#eiMoon" x="80" y="634" width="22" height="22"/>
             <text x="108" y="650" font-family={S} font-size="13.5" font-weight="600" fill={INK2}>11:55 PM</text>
             <text x="82" y="670" font-family={S} font-style="italic" font-size="12.5" fill={INK3}>the day closes itself:</text>
@@ -435,8 +439,10 @@ const fixed = [
     <section class="mb-16">
       <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-base-content/40 mb-3">At my desk</h2>
       <p class="font-serif text-lg leading-relaxed text-base-content/75 mb-5 max-w-2xl">
-        I can run as many agents in parallel as I like, so they all live on one screen.
-        <a href="/blog/one-screen-for-all-my-ai-agents" class="underline decoration-teal-500/40 underline-offset-4 hover:decoration-teal-500">How the board works &rarr;</a>
+        I can run as many agents in parallel as I like, so they all live on one screen. It began as a board of agents and grew into
+        the place I run the day from. I call it Cockpit.
+        <a href="/blog/one-screen-for-all-my-ai-agents" class="underline decoration-teal-500/40 underline-offset-4 hover:decoration-teal-500">How it began &rarr;</a> &nbsp;
+        <a href="/blog/every-to-do-has-to-feed-something" class="underline decoration-teal-500/40 underline-offset-4 hover:decoration-teal-500">Why every to-do needs an area &rarr;</a>
       </p>
       <div class="grid md:grid-cols-3 gap-4">
         {desk.map((a) => (
@@ -455,10 +461,10 @@ const fixed = [
       <p class="font-serif text-lg leading-relaxed text-base-content/75 mb-5 max-w-2xl">
         It now lives on a spare computer at home that never switches off. Since December that computer also runs a second,
         smaller AI of its own next to Claude, for private and repetitive work: it suggests labels for new shops on my statements,
-        which I accept, and it searches my notes by meaning. My statements and notes never leave the house.
+        which I accept, and it searches my notes by meaning. What that second AI reads never leaves the house.
         <a href="/blog/my-system-no-longer-runs-on-claude-alone" class="text-teal-600 hover:underline">Why I added a second AI</a>.
       </p>
-      <div class="grid md:grid-cols-3 gap-4">
+      <div class="grid md:grid-cols-2 gap-4">
         {away.map((a) => (
           <div class="border border-base-content/10 rounded-2xl p-5 bg-base-100">
             <p class="font-sans text-xs font-semibold uppercase tracking-widest text-teal-600 mb-2">{a.when}</p>

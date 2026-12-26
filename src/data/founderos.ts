@@ -15,9 +15,65 @@ export const PART6 = { label: "My Operating System Now Closes the Day Without Me
 export const PART9 = { label: "One Screen for All My AI Agents", href: "/blog/one-screen-for-all-my-ai-agents" };
 export const PART10 = { label: "My System No Longer Runs on Claude Alone", href: "/blog/my-system-no-longer-runs-on-claude-alone" };
 export const PART11 = { label: "Teaching My System a New Skill", href: "/blog/teaching-my-system-a-new-skill" };
+export const PART12 = { label: "Every To-Do Has to Feed Something", href: "/blog/every-to-do-has-to-feed-something" };
 
 // Newest first. A living log; dates are when the change went in.
 export const changelog: Entry[] = [
+  {
+    date: "2026-12-25",
+    summary: "Up to three to-dos get researched and drafted while I sleep, and the drafts wait for me in the morning.",
+    milestone: "moon",
+    phase: "Night shift",
+    title: "It started preparing work overnight",
+    items: [
+      "Every night at 2 it picks up to three open to-dos, does the research and leaves a draft for each. A message just after 7 lists what is ready.",
+      "It only prepares. It cannot send, publish, buy, book, delete or contact anyone, and health, family and money to-dos are off limits.",
+      "The to-do stays open until I have used the draft or thrown it away.",
+      "To-dos the log already shows as finished now close themselves each night, and duplicates get merged. Every line removed is kept in a file.",
+      "The weekly review moved into the phone chat: three questions, and it saves the answers.",
+      "Agents running in the background got their own section on the screen, showing what each one is doing, with a button to stop it.",
+    ],
+  },
+  {
+    date: "2026-12-23",
+    summary: "Outreach and contacts moved out of spreadsheets, and the whole screen now runs on the computer that never switches off.",
+    phase: "Cockpit",
+    title: "The agent screen became Cockpit",
+    items: [
+      "The page that showed my agents grew tabs for the working doc, content, outreach, team, finance, health, contacts, the weekly review and the map. It is called Cockpit now.",
+      "Outreach from several spreadsheets came together in one tab, with a daily queue, message drafts and follow-up dates.",
+      "Outreach and my contacts book share one history, so a conversation gets logged once.",
+      "These two are small databases on my own computer. Notes, lists and logs are still plain text files.",
+      "Cockpit moved from my laptop to the computer at home, so it works with the laptop shut. Both databases are backed up every night, and I tested a full restore.",
+    ],
+  },
+  {
+    date: "2026-12-23",
+    summary: "I say it or photograph it, and it lands in the right place: expenses, meals, contacts, calendar.",
+    phase: "Phone",
+    title: "The phone chat learned to do most of what the desk does",
+    items: [
+      "Built a page for my phone with my list for today, the working doc and a chat.",
+      "The chat now logs expenses, health, conversations and outreach, and creates calendar invites, all from a plain sentence.",
+      "It reads photos: a receipt, a business card, a plate of food.",
+      "It understands \"undo that\".",
+    ],
+  },
+  {
+    date: "2026-12-14",
+    summary: "Every to-do has to feed one of seven areas, and a map shows which ones are being neglected.",
+    milestone: "map",
+    phase: "Life areas",
+    title: "Seven life areas, and a map of where the time goes",
+    items: [
+      "Added Friends as the seventh life area. It has a floor instead of a goal: one catch-up a week.",
+      "Every to-do now starts with a tag, and every tag leads to one of the seven areas. The screen refuses an item without one.",
+      "The to-do list is arranged by life area. It now holds anything I need to do, people included; the conversations file is only for threads waiting on a reply.",
+      "A new Map shows a card per area: its goal, what got done in seven days, and what is still open.",
+      "Four of the areas now have a number measured against a goal, and the weekly review opens on the same seven areas.",
+    ],
+    readMore: [PART12],
+  },
   {
     date: "2026-12-08",
     summary: "What the AI knows how to do now has its own folder, and both computers load every skill in it.",
@@ -335,4 +391,5 @@ export const SERIES = [
   { n: 9, date: "2026-12-05", ...PART9 },
   { n: 10, date: "2026-12-08", ...PART10 },
   { n: 11, date: "2026-12-08", ...PART11 },
+  { n: 12, date: "2026-12-26", ...PART12 },
 ];
