@@ -119,6 +119,27 @@ const fixed = [
       </p>
     </header>
 
+    <!-- Cockpit: the screen it all runs from (26 Dec 2026). Pictures and demo use made-up data. -->
+    <section class="mb-16" aria-label="Cockpit">
+      <a href="/founder-os/cockpit" aria-label="Open the Cockpit demo"
+         class="block -mx-1 md:-mx-10 rounded-2xl overflow-hidden border border-base-content/10 shadow-xl transition-shadow hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/images/founder-os/cockpit-phone.webp" width="780" height="1000" />
+          <img src="/images/founder-os/cockpit.webp" width="2160" height="1350" loading="eager" class="block w-full h-auto"
+               alt="Cockpit with sample data: today's to-dos, AI agents at work, the calendar and the backlog on one screen." />
+        </picture>
+      </a>
+      <div class="mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <p class="font-serif text-xl leading-snug text-base-content/75 max-w-lg">
+          This is Cockpit, where I run everything. Click around: the data is made up.
+        </p>
+        <a href="/founder-os/cockpit"
+           class="shrink-0 self-start md:self-auto inline-flex items-center min-h-[44px] rounded-full bg-teal-700 px-6 py-2.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+          Try the demo
+        </a>
+      </div>
+    </section>
+
     <!-- Hero illustration (drawn in code: scripts/illustrations/engrave.py scene0) -->
     <figure class="mb-12 -mx-1 md:-mx-10">
       <img src="/images/blog/founderos-00-hero.jpg" width="1200" height="630" loading="eager"
